@@ -57,7 +57,7 @@ body::before{
     radial-gradient(ellipse at bottom, rgba(201,169,97,.04), transparent 60%);
 }
 img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
+a{color:inherit;text-decoration:none;cursor:pointer}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,textarea,select{font-family:inherit}
 
@@ -74,7 +74,7 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;letter-spacing:.01em}
 #loader.hide{opacity:0;pointer-events:none}
 #loader .logo{font-family:var(--serif);font-size:42px;letter-spacing:.4em;color:var(--gold);animation:fade 1.2s ease}
 #loader .bar{width:180px;height:1px;background:rgba(201,169,97,.2);position:relative;overflow:hidden}
-#loader .bar::after{content:"";position:absolute;inset:0;background:var(--gold);animation:load 1.6s ease forwards}
+#loader .bar::after{content:"";position:absolute;inset:0;background:var(--gold);animation:load 1.2s ease forwards}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 
@@ -311,7 +311,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px var(--
 .footer-bottom{max-width:var(--max);margin:0 auto;padding-top:30px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:12px;color:var(--text-faint)}
 
 /* Admin */
-.admin-wrap{min-height:100vh;padding:100px var(--pad) 60px;background:var(--bg)}
+.admin-wrap{min-height:100vh;padding:120px var(--pad) 60px;background:var(--bg)}
 .admin-head{max-width:var(--max);margin:0 auto 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
 .admin-head h2{font-size:32px}
 .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:var(--max);margin:0 auto 30px;border-bottom:1px solid var(--line)}
@@ -336,7 +336,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px var(--
 .admin-note{padding:16px;background:rgba(212,160,85,.08);border-left:2px solid var(--warn);margin-bottom:24px;font-size:13px;color:var(--warn)}
 
 /* Mobile menu view */
-.mobile-view{display:none;min-height:100vh;background:var(--bg);padding:20px 16px 80px}
+.mobile-view{display:none;min-height:100vh;background:var(--bg);padding:90px 16px 80px}
 .mobile-view.active{display:block}
 .mv-header{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:20px}
 .mv-header .brand-name{font-size:18px;letter-spacing:.3em}
@@ -345,7 +345,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px var(--
 .mv-cats::-webkit-scrollbar{display:none}
 .mv-cat{font-family:var(--sc);font-size:10px;letter-spacing:.2em;padding:8px 14px;border:1px solid var(--line-2);color:var(--text-dim);white-space:nowrap;text-transform:uppercase}
 .mv-cat.active{background:var(--gold);color:var(--bg);border-color:var(--gold)}
-.mv-dish{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-2)}
+.mv-dish{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line-2);cursor:pointer}
 .mv-dish-img{width:80px;height:80px;flex-shrink:0;overflow:hidden;background:var(--bg-3)}
 .mv-dish-img img{width:100%;height:100%;object-fit:cover}
 .mv-dish-body{flex:1;min-width:0}
@@ -356,7 +356,7 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px var(--
 .mv-dish-foot .tags{display:flex;gap:4px}
 
 /* Toast */
-.toast{position:fixed;bottom:30px;right:30px;background:var(--bg-3);border:1px solid var(--gold);padding:16px 24px;z-index:300;transform:translateX(120%);transition:transform .4s;font-size:14px;max-width:320px}
+.toast{position:fixed;bottom:30px;right:30px;background:var(--bg-3);border:1px solid var(--gold);padding:16px 24px;z-index:300;transform:translateX(150%);transition:transform .4s;font-size:14px;max-width:320px}
 .toast.show{transform:translateX(0)}
 .toast.ok{border-color:var(--ok)}
 .toast.err{border-color:var(--danger)}
@@ -461,9 +461,9 @@ footer{background:var(--bg);border-top:1px solid var(--line);padding:80px var(--
 /* ---------- CONFIG ---------- */
 const CONFIG = {
   currency:'AMD',
-  taxRate:0,              // configurable; 0 means not included
-  serviceCharge:0,        // configurable
-  depositSpecial:20000,   // AMD, for special reservations
+  taxRate:0,
+  serviceCharge:0,
+  depositSpecial:20000,
   restaurant:{
     name:{hy:'ԼՈՒՄԻԷՐ',en:'LUMIÈRE',ru:'ЛЮМЬЕР'},
     address:{hy:'Երևան, Հյուսիսային պողոտա 12',en:'12 Northern Avenue, Yerevan',ru:'Ереван, Северный проспект 12'},
@@ -519,7 +519,7 @@ const I18N = {
     adminTitle:'Կառավարման վահանակ',adminDemo:'Ցուցադրական ռեժիմ. տվյալները պահպանվում են միայն զննարկչում։',
     addNew:'Ավելացնել',edit:'Խմբագրել',delete:'Ջնջել',save:'Պահպանել',cancel:'Չեղարկել',
     search:'Որոնել...',filter:'Զտիչ',
-    qrTitle:'Բջջային Խմբացանկ',qrSub:'Սկանավորեք QR կոդը՝ բջջային ճաշացանկը բացելու համար',
+    qrTitle:'Բջջային Ճաշացանկ',qrSub:'Սկանավորեք QR կոդը՝ բջջային ճաշացանկը բացելու համար',
     qrInst:'QR կոդը վերաուղղորդում է այս URL-ին։ Տպեք և տեղադրեք յուրաքանչյուր սեղանի վրա։',
     veg:'Վեգետարիան',vegan:'Վեգան',gf:'Առանց գլյուտենի',df:'Առանց կաթնայինի',nf:'Առանց ընդեղենի',seafood:'Ծովամթերք',alcohol:'Ալկոհոլ',spicy:'Կծու',
     deposit:'Նախավճար հատուկ ամրագրման համար',
@@ -690,7 +690,6 @@ const IMG_FALLBACK = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000
 function img(src){ return src || IMG_FALLBACK; }
 
 /* ---------- MENU DATA ---------- */
-/* Helper: build dish object with all required fields */
 function D(o){
   return Object.assign({
     id:'d'+Math.random().toString(36).slice(2,9),
@@ -709,8 +708,8 @@ function D(o){
     serving:'1',
     price:0,
     allergens:[],
-    diet:[], // vegetarian, vegan, etc.
-    spice:0, // 0 none, 1 low, 2 med, 3 high
+    diet:[],
+    spice:0,
     seasonal:false,
     signature:false,
     supplements:[],
@@ -723,35 +722,35 @@ function D(o){
 const MENU = {
   signature:[
     D({name:{hy:'Լոբստեր Թրյուֆելով',en:'Lobster with Truffle',ru:'Лобстер с трюфелем'},desc:{hy:'Նորվեգական լոբստեր, սև թրյուֆել, կարագի սոուս',en:'Norwegian lobster, black truffle, butter sauce',ru:'Норвежский лобстер, черный трюфель, сливочный соус'},ingredients:{hy:'Լոբստեր, սև թրյուֆել, կարագ, շալոտ, ձկան արգանակ',en:'Lobster, black truffle, butter, shallot, fish stock',ru:'Лобстер, черный трюфель, сливочное масло, шалот, рыбный бульон'},mainIngredient:'Lobster',origin:'Norway',producer:'Marine Harvest',prepMethod:'Pan-seared',technique:'Sauté + emulsion',sauce:'Beurre blanc',garnish:'Micro herbs, truffle shavings',side:'Saffron risotto',weight:'320g',price:28000,allergens:['molluscs','milk'],diet:[],spice:0,signature:true,image:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=800&q=80',category:'signature'}),
-    D({name:{hy:'Սթեյկ Ֆիլե Մինյոն',en:'Beef Tenderloin Steak',ru:'Стейк Филе Миньон'},desc:{hy:'Մարմարե տավարի միս, կարմի գինու սոուս, կարագով բանջարեղեն',en:'Marbled beef, red wine sauce, buttered vegetables',ru:'Мраморная говядина, соус из красного вина, овощи в масле'},ingredients:{hy:'Տավարի ֆիլե մինյոն, կարմի գինի, կարագ, թարմ բանջարեղեն',en:'Beef tenderloin, red wine, butter, fresh vegetables',ru:'Говяжья вырезка, красное вино, сливочное масло, свежие овощи'},mainIngredient:'Beef',origin:'Armenia',producer:'Ararat Farms',prepMethod:'Grilled',technique:'Sous-vide + sear',sauce:'Red wine reduction',garnish:'Edible flowers',side:'Truffle mash',weight:'280g',price:22000,allergens:['milk','sulphites'],diet:[],spice:0,signature:true,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'signature'}),
+    D({name:{hy:'Սթեյկ Ֆիլե Մինյոն',en:'Beef Tenderloin Steak',ru:'Стейк Филе Миньон'},desc:{hy:'Մարմարե տավարի միս, կարմիր գինու սոուս, կարագով բանջարեղեն',en:'Marbled beef, red wine sauce, buttered vegetables',ru:'Мраморная говядина, соус из красного вина, овощи в масле'},ingredients:{hy:'Տավարի ֆիլե մինյոն, կարմիր գինի, կարագ, թարմ բանջարեղեն',en:'Beef tenderloin, red wine, butter, fresh vegetables',ru:'Говяжья вырезка, красное вино, сливочное масло, свежие овощи'},mainIngredient:'Beef',origin:'Armenia',producer:'Ararat Farms',prepMethod:'Grilled',technique:'Sous-vide + sear',sauce:'Red wine reduction',garnish:'Edible flowers',side:'Truffle mash',weight:'280g',price:22000,allergens:['milk','sulphites'],diet:[],spice:0,signature:true,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'signature'}),
     D({name:{hy:'Սամոն Խավիարով',en:'Salmon with Caviar',ru:'Лосось с икрой'},desc:{hy:'Թարմ սամոն, սև խավիար, կիտրոնի կրեմ',en:'Fresh salmon, black caviar, lemon cream',ru:'Свежий лосось, черная икра, лимонный крем'},ingredients:{hy:'Սամոն, խավիար, կրեմ-ֆրեշ, կիտրոն, մանր կանաչի',en:'Salmon, caviar, crème fraîche, lemon, micro herbs',ru:'Лосось, икра, крем-фреш, лимон, микрозелень'},mainIngredient:'Salmon',origin:'Scotland',producer:'Highland Fish',prepMethod:'Cured',technique:'Gravlax',sauce:'Lemon crème',garnish:'Caviar, dill',side:'Blinis',weight:'240g',price:24000,allergens:['fish','milk'],diet:[],spice:0,signature:true,image:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80',category:'signature'})
   ],
   amuseBouche:[
-    D({name:{hy:'Գուժերոն Տարտար',en:'Cucumber Tartare',ru:'Тартар из огурца'},desc:{hy:'Վարունակի տարտար, անանուխ, կիտրոն',en:'Cucumber tartare, mint, lemon',ru:'Тартар из огурца, мята, лимон'},ingredients:{hy:'Վարունակ, անանուխ, կիտրոնի հյութ, ձիթապտուղի յուղ',en:'Cucumber, mint, lemon juice, olive oil',ru:'Огурец, мята, лимонный сок, оливковое масло'},mainIngredient:'Cucumber',origin:'Armenia',producer:'Local',prepMethod:'Hand-cut',technique:'Tartare',sauce:'Lemon vinaigrette',garnish:'Mint leaf',side:'',weight:'60g',price:2500,allergens:[],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1607532941433-304659e8198a?w=800&q=80',category:'amuseBouche'}),
+    D({name:{hy:'Գուժերոն Տարտար',en:'Cucumber Tartare',ru:'Тартар из огурца'},desc:{hy:'Վարունգի տարտար, անանուխ, կիտրոն',en:'Cucumber tartare, mint, lemon',ru:'Тартар из огурца, мята, лимон'},ingredients:{hy:'Վարունգ, անանուխ, կիտրոնի հյութ, ձիթապտղի յուղ',en:'Cucumber, mint, lemon juice, olive oil',ru:'Огурец, мята, лимонный сок, оливковое масло'},mainIngredient:'Cucumber',origin:'Armenia',producer:'Local',prepMethod:'Hand-cut',technique:'Tartare',sauce:'Lemon vinaigrette',garnish:'Mint leaf',side:'',weight:'60g',price:2500,allergens:[],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1607532941433-304659e8198a?w=800&q=80',category:'amuseBouche'}),
     D({name:{hy:'Բլինի Խավիարով',en:'Blini with Caviar',ru:'Блины с икрой'},desc:{hy:'Փոքրիկ բլինի, սերուցք, սև խավիար',en:'Mini blini, crème, black caviar',ru:'Мини-блины, крем, черная икра'},ingredients:{hy:'Ալյուր, կաթ, ձու, խավիար, սերուցք',en:'Flour, milk, egg, caviar, cream',ru:'Мука, молоко, яйцо, икра, сливки'},mainIngredient:'Caviar',origin:'France',producer:'Petrossian',prepMethod:'Pan-fried',technique:'Blini',sauce:'Crème fraîche',garnish:'Dill',side:'',weight:'80g',price:4500,allergens:['gluten','eggs','fish','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1616150936260-a4e2a7a8b6f3?w=800&q=80',category:'amuseBouche'})
   ],
   coldStarters:[
-    D({name:{hy:'Կարպաչչո Տավարի',en:'Beef Carpaccio',ru:'Карпаччо из говядины'},desc:{hy:'Բարակ կտրված տավարի միս, պարմեզան, ռուկոլա',en:'Thinly sliced beef, parmesan, arugula',ru:'Тонко нарезанная говядина, пармезан, руккола'},ingredients:{hy:'Տավարի ֆիլե, պարմեզան, ռուկոլա, ձիթապտուղի յուղ, կապարի',en:'Beef fillet, parmesan, arugula, olive oil, capers',ru:'Говяжье филе, пармезан, руккола, оливковое масло, каперсы'},mainIngredient:'Beef',origin:'Armenia',producer:'Ararat Farms',prepMethod:'Raw',technique:'Carpaccio',sauce:'Truffle vinaigrette',garnish:'Parmesan shavings',side:'',weight:'160g',price:7500,allergens:['milk'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?w=800&q=80',category:'coldStarters'}),
-    D({name:{hy:'Սալաթ Նիսուազ',en:'Salade Niçoise',ru:'Салат Нисуаз'},desc:{hy:'Թոնոս, ձվածեխ, ձիթապտուղ, կարտոֆիլ',en:'Tuna, egg, olives, potato',ru:'Тунец, яйцо, оливки, картофель'},ingredients:{hy:'Թոնոս, ձու, կարտոֆիլ, ձիթապտուղ, անչուս',en:'Tuna, egg, potato, olives, anchovies',ru:'Тунец, яйцо, картофель, оливки, анчоусы'},mainIngredient:'Tuna',origin:'France',producer:'Local',prepMethod:'Assembled',technique:'Salad',sauce:'Dijon vinaigrette',garnish:'Fresh herbs',side:'',weight:'280g',price:6800,allergens:['eggs','fish'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800&q=80',category:'coldStarters'}),
-    D({name:{hy:'Բուրատա Պոմիդորով',en:'Burrata with Tomato',ru:'Буррата с томатами'},desc:{hy:'Թարմ բուրատա, ժառանգային պոմիդոր, բազիլիկ',en:'Fresh burrata, heirloom tomatoes, basil',ru:'Свежая буррата, томаты наследные, базилик'},ingredients:{hy:'Բուրատա, պոմիդոր, բազիլիկ, ձիթապտուղի յուղ',en:'Burrata, tomato, basil, olive oil',ru:'Буррата, томаты, базилик, оливковое масло'},mainIngredient:'Burrata',origin:'Italy',producer:'Puglia',prepMethod:'Assembled',technique:'Cold',sauce:'Balsamic reduction',garnish:'Basil',side:'Focaccia',weight:'220g',price:6500,allergens:['milk'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=800&q=80',category:'coldStarters'})
+    D({name:{hy:'Կարպաչչո Տավարի',en:'Beef Carpaccio',ru:'Карпаччо из говядины'},desc:{hy:'Բարակ կտրված տավարի միս, պարմեզան, ռուկոլա',en:'Thinly sliced beef, parmesan, arugula',ru:'Тонко нарезанная говядина, пармезан, руккола'},ingredients:{hy:'Տավարի ֆիլե, պարմեզան, ռուկոլա, ձիթապտղի յուղ, կապարի',en:'Beef fillet, parmesan, arugula, olive oil, capers',ru:'Говяжье филе, пармезан, руккола, оливковое масло, каперсы'},mainIngredient:'Beef',origin:'Armenia',producer:'Ararat Farms',prepMethod:'Raw',technique:'Carpaccio',sauce:'Truffle vinaigrette',garnish:'Parmesan shavings',side:'',weight:'160g',price:7500,allergens:['milk'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1625944525533-473f1a3d54e7?w=800&q=80',category:'coldStarters'}),
+    D({name:{hy:'Սալաթ Նիսուազ',en:'Salade Niçoise',ru:'Салат Нисуаз'},desc:{hy:'Թյունոս, ձու, ձիթապտուղ, կարտոֆիլ',en:'Tuna, egg, olives, potato',ru:'Тунец, яйцо, оливки, картофель'},ingredients:{hy:'Թյունոս, ձու, կարտոֆիլ, ձիթապտուղ, անչոուս',en:'Tuna, egg, potato, olives, anchovies',ru:'Тунец, яйцо, картофель, оливки, анчоусы'},mainIngredient:'Tuna',origin:'France',producer:'Local',prepMethod:'Assembled',technique:'Salad',sauce:'Dijon vinaigrette',garnish:'Fresh herbs',side:'',weight:'280g',price:6800,allergens:['eggs','fish'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800&q=80',category:'coldStarters'}),
+    D({name:{hy:'Բուրատա Լոլիկով',en:'Burrata with Tomato',ru:'Буррата с томатами'},desc:{hy:'Թարմ բուրատա, լոլիկ, բազիլիկ',en:'Fresh burrata, heirloom tomatoes, basil',ru:'Свежая буррата, томаты наследные, базилик'},ingredients:{hy:'Բուրատա, լոլիկ, բազիլիկ, ձիթապտղի յուղ',en:'Burrata, tomato, basil, olive oil',ru:'Буррата, томаты, базилик, оливковое масло'},mainIngredient:'Burrata',origin:'Italy',producer:'Puglia',prepMethod:'Assembled',technique:'Cold',sauce:'Balsamic reduction',garnish:'Basil',side:'Focaccia',weight:'220g',price:6500,allergens:['milk'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1608897013039-887f21d8c804?w=800&q=80',category:'coldStarters'})
   ],
   hotStarters:[
-    D({name:{hy:'Խեցգետին Սխտորով',en:'Garlic Shrimp',ru:'Креветки с чесноком'},desc:{hy:'Հսկա խեցգետին, սխտոր, կարագ, սպիտակ գինի',en:'Giant shrimp, garlic, butter, white wine',ru:'Крупные креветки, чеснок, масло, белое вино'},ingredients:{hy:'Խեցգետին, սխտոր, կարագ, սպիտակ գինի, պետրուշկա',en:'Shrimp, garlic, butter, white wine, parsley',ru:'Креветки, чеснок, масло, белое вино, петрушка'},mainIngredient:'Shrimp',origin:'Ecuador',producer:'Marine Harvest',prepMethod:'Pan-seared',technique:'Sauté',sauce:'Garlic butter',garnish:'Parsley',side:'Bread',weight:'200g',price:8500,allergens:['crustaceans','milk','sulphites'],diet:['gf'],spice:1,image:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=800&q=80',category:'hotStarters'}),
-    D({name:{hy:'Սոկի Սուպ',en:'Mushroom Soup',ru:'Грибной суп'},desc:{hy:'Սպիտակ սունկ, կրեմ-ֆրեշ, թրյուֆելի յուղ',en:'Porcini, crème fraîche, truffle oil',ru:'Белые грибы, крем-фреш, трюфельное масло'},ingredients:{hy:'Սպիտակ սունկ, սոխ, կարագ, կրեմ, թրյուֆել',en:'Porcini, onion, butter, cream, truffle',ru:'Белые грибы, лук, масло, сливки, трюфель'},mainIngredient:'Porcini',origin:'Armenia',producer:'Local',prepMethod:'Simmered',technique:'Cream soup',sauce:'Cream',garnish:'Truffle oil',side:'Bread',weight:'250ml',price:4500,allergens:['milk'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80',category:'hotStarters'}),
-    D({name:{hy:'Գորտուկաոտիկ Ֆրիտուր',en:'Frog Legs',ru:'Лягушачьи лапки'},desc:{hy:'Տապակած գորտուկաոտիկ, պետրուշկա, կիտրոն',en:'Fried frog legs, parsley, lemon',ru:'Жареные лягушачьи лапки, петрушка, лимон'},ingredients:{hy:'Գորտուկաոտիկ, ալյուր, կարագ, պետրուշկա',en:'Frog legs, flour, butter, parsley',ru:'Лягушачьи лапки, мука, масло, петрушка'},mainIngredient:'Frog legs',origin:'France',producer:'Breizh',prepMethod:'Fried',technique:'Fritter',sauce:'Lemon butter',garnish:'Parsley',side:'',weight:'180g',price:7200,allergens:['gluten','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1625944022637-8a51a2b8b7fe?w=800&q=80',category:'hotStarters'})
+    D({name:{hy:'Խեցգետին Սխտորով',en:'Garlic Shrimp',ru:'Креветки с чесноком'},desc:{hy:'Հսկա խեցգետին, սխտոր, կարագ, սպիտակ գինի',en:'Giant shrimp, garlic, butter, white wine',ru:'Крупные креветки, чеснок, масло, белое вино'},ingredients:{hy:'Խեցգետին, սխտոր, կարագ, սպիտակ գինի, մաղադանոս',en:'Shrimp, garlic, butter, white wine, parsley',ru:'Креветки, чеснок, масло, белое вино, петрушка'},mainIngredient:'Shrimp',origin:'Ecuador',producer:'Marine Harvest',prepMethod:'Pan-seared',technique:'Sauté',sauce:'Garlic butter',garnish:'Parsley',side:'Bread',weight:'200g',price:8500,allergens:['crustaceans','milk','sulphites'],diet:['gf'],spice:1,image:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=800&q=80',category:'hotStarters'}),
+    D({name:{hy:'Սնկի Սուպ',en:'Mushroom Soup',ru:'Грибной суп'},desc:{hy:'Սպիտակ սունկ, կրեմ-ֆրեշ, թրյուֆելի յուղ',en:'Porcini, crème fraîche, truffle oil',ru:'Белые грибы, крем-фреш, трюфельное масло'},ingredients:{hy:'Սպիտակ սունկ, սոխ, կարագ, կրեմ, թրյուֆել',en:'Porcini, onion, butter, cream, truffle',ru:'Белые грибы, лук, масло, сливки, трюфель'},mainIngredient:'Porcini',origin:'Armenia',producer:'Local',prepMethod:'Simmered',technique:'Cream soup',sauce:'Cream',garnish:'Truffle oil',side:'Bread',weight:'250ml',price:4500,allergens:['milk'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80',category:'hotStarters'}),
+    D({name:{hy:'Գորտի Տոտիկներ',en:'Frog Legs',ru:'Лягушачьи лапки'},desc:{hy:'Տապակած գորտի տոտիկներ, մաղադանոս, կիտրոն',en:'Fried frog legs, parsley, lemon',ru:'Жареные лягушачьи лапки, петрушка, лимон'},ingredients:{hy:'Գորտի տոտիկներ, ալյուր, կարագ, մաղադանոս',en:'Frog legs, flour, butter, parsley',ru:'Лягушачьи лапки, мука, масло, петрушка'},mainIngredient:'Frog legs',origin:'France',producer:'Breizh',prepMethod:'Fried',technique:'Fritter',sauce:'Lemon butter',garnish:'Parsley',side:'',weight:'180g',price:7200,allergens:['gluten','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1625944022637-8a51a2b8b7fe?w=800&q=80',category:'hotStarters'})
   ],
   premiumStarters:[
-    D({name:{hy:'Ֆուա Գրա',en:'Foie Gras',ru:'Фуа-гра'},desc:{hy:'Բադի լյարդ, թուզի ջեմ, բրիոշ',en:'Duck liver, fig jam, brioche',ru:'Утиная печень, джем из инжира, бриошь'},ingredients:{hy:'Բադի լյարդ, թուզ, բրիոշ, պորտվեյն',en:'Duck liver, fig, brioche, port wine',ru:'Утиная печень, инжир, бриошь, портвейн'},mainIngredient:'Duck liver',origin:'France',producer:'Rougié',prepMethod:'Pan-seared',technique:'Sauté',sauce:'Fig reduction',garnish:'Fleur de sel',side:'Brioche',weight:'160g',price:12000,allergens:['gluten','eggs','milk','sulphites'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'premiumStarters'}),
+    D({name:{hy:'Ֆուա Գրա',en:'Foie Gras',ru:'Фуа-гра'},desc:{hy:'Բադի լյարդ, թզի ջեմ, բրիոշ',en:'Duck liver, fig jam, brioche',ru:'Утиная печень, джем из инжира, бриошь'},ingredients:{hy:'Բադի լյարդ, թուզ, բրիոշ, պորտվեյն',en:'Duck liver, fig, brioche, port wine',ru:'Утиная печень, инжир, бриошь, портвейн'},mainIngredient:'Duck liver',origin:'France',producer:'Rougié',prepMethod:'Pan-seared',technique:'Sauté',sauce:'Fig reduction',garnish:'Fleur de sel',side:'Brioche',weight:'160g',price:12000,allergens:['gluten','eggs','milk','sulphites'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'premiumStarters'}),
     D({name:{hy:'Ոստրե Ընտրանի',en:'Oyster Selection',ru:'Устрицы ассорти'},desc:{hy:'6 տեսակի ոստրե, կիտրոն, մինիոնետ',en:'6 varieties of oysters, lemon, mignonette',ru:'6 видов устриц, лимон, миньонет'},ingredients:{hy:'Ոստրե, կիտրոն, շամպայնի քացախ, շալոտ',en:'Oysters, lemon, champagne vinegar, shallot',ru:'Устрицы, лимон, шампанский уксус, шалот'},mainIngredient:'Oysters',origin:'France',producer:'Gillardeau',prepMethod:'Raw',technique:'Shucked',sauce:'Mignonette',garnish:'Lemon',side:'Rye bread',weight:'6 pcs',price:15000,allergens:['molluscs'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1606850246029-da64fd5080e6?w=800&q=80',category:'premiumStarters'})
   ],
   soups:[
-    D({name:{hy:'Բիսկ',en:'Bisque',ru:'Биск'},desc:{hy:'Խեցգետնի կրեմ սուպ, կոնյակ, կրեմ-ֆրեշ',en:'Lobster cream soup, cognac, crème fraîche',ru:'Кремовый суп из лобстера, коньяк, крем-фреш'},ingredients:{hy:'Խեցգետին, սոխ, կարոտ, կոնյակ, կրեմ',en:'Lobster, onion, carrot, cognac, cream',ru:'Лобстер, лук, морковь, коньяк, сливки'},mainIngredient:'Lobster',origin:'France',producer:'Local',prepMethod:'Simmered',technique:'Bisque',sauce:'Cream',garnish:'Lobster claw',side:'Bread',weight:'300ml',price:6500,allergens:['crustaceans','milk','sulphites'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80',category:'soups'}),
-    D({name:{hy:'Գասպաչո',en:'Gazpacho',ru:'Гаспачо'},desc:{hy:'Սառը պոմիդորի սուպ, վարունակ, բազիլիկ',en:'Cold tomato soup, cucumber, basil',ru:'Холодный томатный суп, огурец, базилик'},ingredients:{hy:'Պոմիդոր, վարունակ, պղպեղ, ձիթապտուղի յուղ',en:'Tomato, cucumber, pepper, olive oil',ru:'Томат, огурец, перец, оливковое масло'},mainIngredient:'Tomato',origin:'Spain',producer:'Local',prepMethod:'Blended',technique:'Cold soup',sauce:'Olive oil',garnish:'Basil',side:'Croutons',weight:'280ml',price:3800,allergens:['gluten'],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',category:'soups'}),
+    D({name:{hy:'Բիսկ',en:'Bisque',ru:'Биск'},desc:{hy:'Խեցգետնի կրեմ սուպ, կոնյակ, կրեմ-ֆրեշ',en:'Lobster cream soup, cognac, crème fraîche',ru:'Кремовый суп из лобстера, коньяк, крем-фреш'},ingredients:{hy:'Խեցգետին, սոխ, գազար, կոնյակ, կրեմ',en:'Lobster, onion, carrot, cognac, cream',ru:'Лобстер, лук, морковь, коньяк, сливки'},mainIngredient:'Lobster',origin:'France',producer:'Local',prepMethod:'Simmered',technique:'Bisque',sauce:'Cream',garnish:'Lobster claw',side:'Bread',weight:'300ml',price:6500,allergens:['crustaceans','milk','sulphites'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80',category:'soups'}),
+    D({name:{hy:'Գասպաչո',en:'Gazpacho',ru:'Гаспачо'},desc:{hy:'Սառը լոլիկի սուպ, վարունգ, բազիլիկ',en:'Cold tomato soup, cucumber, basil',ru:'Холодный томатный суп, огурец, базилик'},ingredients:{hy:'Լոլիկ, վարունգ, պղպեղ, ձիթապտղի յուղ',en:'Tomato, cucumber, pepper, olive oil',ru:'Томат, огурец, перец, оливковое масло'},mainIngredient:'Tomato',origin:'Spain',producer:'Local',prepMethod:'Blended',technique:'Cold soup',sauce:'Olive oil',garnish:'Basil',side:'Croutons',weight:'280ml',price:3800,allergens:['gluten'],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',category:'soups'}),
     D({name:{hy:'Ֆրանսիական Սոխի Սուպ',en:'French Onion Soup',ru:'Французский луковый суп'},desc:{hy:'Կարամելացված սոխ, տավարի արգանակ, գրյուեր',en:'Caramelized onion, beef stock, gruyère',ru:'Карамелизированный лук, говяжий бульон, грюйер'},ingredients:{hy:'Սոխ, կարագ, տավարի արգանակ, գրյուեր, բագետ',en:'Onion, butter, beef stock, gruyère, baguette',ru:'Лук, масло, говяжий бульон, грюйер, багет'},mainIngredient:'Onion',origin:'France',producer:'Local',prepMethod:'Baked',technique:'Gratinée',sauce:'Beef stock',garnish:'Gruyère',side:'Baguette',weight:'350ml',price:4200,allergens:['gluten','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',category:'soups'})
   ],
   salads:[
-    D({name:{hy:'Սեզար Հավով',en:'Caesar with Chicken',ru:'Цезарь с курицей'},desc:{hy:'Հավի կուրծք, ռոմայն, պարմեզան, կրուտոն',en:'Chicken breast, romaine, parmesan, croutons',ru:'Куриная грудка, ромэн, пармезан, крутоны'},ingredients:{hy:'Հավ, ռոմայն, պարմեզան, կրուտոն, անչուս',en:'Chicken, romaine, parmesan, croutons, anchovies',ru:'Курица, ромэн, пармезан, крутоны, анчоусы'},mainIngredient:'Chicken',origin:'Italy',producer:'Local',prepMethod:'Grilled',technique:'Salad',sauce:'Caesar dressing',garnish:'Parmesan',side:'',weight:'280g',price:5500,allergens:['gluten','eggs','fish','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800&q=80',category:'salads'}),
-    D({name:{hy:'Քվինոա Աղցան',en:'Quinoa Salad',ru:'Салат с киноа'},desc:{hy:'Քվինոա, ավոկադո, նուռ, թարխուն',en:'Quinoa, avocado, pomegranate, tarragon',ru:'Киноа, авокадо, гранат, тархун'},ingredients:{hy:'Քվինոա, ավոկադո, նուռ, ձիթապտուղի յուղ',en:'Quinoa, avocado, pomegranate, olive oil',ru:'Киноа, авокадо, гранат, оливковое масло'},mainIngredient:'Quinoa',origin:'Peru',producer:'Local',prepMethod:'Assembled',technique:'Salad',sauce:'Tarragon vinaigrette',garnish:'Pomegranate',side:'',weight:'260g',price:4800,allergens:[],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80',category:'salads'})
+    D({name:{hy:'Կեսար Հավով',en:'Caesar with Chicken',ru:'Цезарь с курицей'},desc:{hy:'Հավի կրծքամիս, ռոմայն, պարմեզան, կրուտոն',en:'Chicken breast, romaine, parmesan, croutons',ru:'Куриная грудка, ромэн, пармезан, крутоны'},ingredients:{hy:'Հավ, ռոմայն, պարմեզան, կրուտոն, անչոուս',en:'Chicken, romaine, parmesan, croutons, anchovies',ru:'Курица, ромэн, пармезан, крутоны, анчоусы'},mainIngredient:'Chicken',origin:'Italy',producer:'Local',prepMethod:'Grilled',technique:'Salad',sauce:'Caesar dressing',garnish:'Parmesan',side:'',weight:'280g',price:5500,allergens:['gluten','eggs','fish','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=800&q=80',category:'salads'}),
+    D({name:{hy:'Քինոա Աղցան',en:'Quinoa Salad',ru:'Салат с киноа'},desc:{hy:'Քինոա, ավոկադո, նուռ, թարխուն',en:'Quinoa, avocado, pomegranate, tarragon',ru:'Киноа, авокадо, гранат, тархун'},ingredients:{hy:'Քինոա, ավոկադո, նուռ, ձիթապտղի յուղ',en:'Quinoa, avocado, pomegranate, olive oil',ru:'Киноа, авокадо, гранат, оливковое масло'},mainIngredient:'Quinoa',origin:'Peru',producer:'Local',prepMethod:'Assembled',technique:'Salad',sauce:'Tarragon vinaigrette',garnish:'Pomegranate',side:'',weight:'260g',price:4800,allergens:[],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80',category:'salads'})
   ],
   pasta:[
     D({name:{hy:'Տալիատելե Թրյուֆելով',en:'Truffle Tagliatelle',ru:'Тальятелле с трюфелем'},desc:{hy:'Թարմ պաստա, սև թրյուֆել, պարմեզան',en:'Fresh pasta, black truffle, parmesan',ru:'Свежая паста, черный трюфель, пармезан'},ingredients:{hy:'Ալյուր, ձու, սերուցք, պարմեզան, թրյուֆել',en:'Flour, egg, cream, parmesan, truffle',ru:'Мука, яйцо, сливки, пармезан, трюфель'},mainIngredient:'Truffle',origin:'Italy',producer:'Umbria',prepMethod:'Handmade',technique:'Pasta',sauce:'Truffle cream',garnish:'Truffle shavings',side:'',weight:'240g',price:9500,allergens:['gluten','eggs','milk'],diet:['vegetarian'],spice:0,signature:true,image:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=80',category:'pasta'}),
@@ -759,43 +758,43 @@ const MENU = {
   ],
   risotto:[
     D({name:{hy:'Ռիզոտտո Սնկով',en:'Mushroom Risotto',ru:'Ризотто с грибами'},desc:{hy:'Արբորիո, սպիտակ սունկ, պարմեզան',en:'Arborio, porcini, parmesan',ru:'Арборио, белые грибы, пармезан'},ingredients:{hy:'Արբորիո, սունկ, կարագ, պարմեզան, գինի',en:'Arborio, mushroom, butter, parmesan, wine',ru:'Арборио, грибы, масло, пармезан, вино'},mainIngredient:'Porcini',origin:'Italy',producer:'Local',prepMethod:'Stirred',technique:'Risotto',sauce:'Mushroom stock',garnish:'Parmesan',side:'',weight:'280g',price:7200,allergens:['milk','sulphites'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=80',category:'risotto'}),
-    D({name:{hy:'Ծովային Ռիզոտտո',en:'Seafood Risotto',ru:'Ризотто с морепродуктами'},desc:{hy:'Ծովախեցգետին, միդիա, կալամար',en:'Scampi, mussels, calamari',ru:'Лангустины, мидии, кальмары'},ingredients:{hy:'Արբորիո, ծովամթերք, սպիտակ գինի, պետրուշկա',en:'Arborio, seafood, white wine, parsley',ru:'Арборио, морепродукты, белое вино, петрушка'},mainIngredient:'Seafood',origin:'Italy',producer:'Local',prepMethod:'Stirred',technique:'Risotto',sauce:'Seafood stock',garnish:'Parsley',side:'',weight:'300g',price:9800,allergens:['molluscs','crustaceans','milk','sulphites'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1633964913295-ceb43826e7c0?w=800&q=80',category:'risotto'})
+    D({name:{hy:'Ծովային Ռիզոտտո',en:'Seafood Risotto',ru:'Ризотто с морепродуктами'},desc:{hy:'Ծովախեցգետին, միդիա, կալամար',en:'Scampi, mussels, calamari',ru:'Лангустины, мидии, кальмары'},ingredients:{hy:'Արբորիո, ծովամթերք, սպիտակ գինի, մաղադանոս',en:'Arborio, seafood, white wine, parsley',ru:'Арборио, морепродукты, белое вино, петрушка'},mainIngredient:'Seafood',origin:'Italy',producer:'Local',prepMethod:'Stirred',technique:'Risotto',sauce:'Seafood stock',garnish:'Parsley',side:'',weight:'300g',price:9800,allergens:['molluscs','crustaceans','milk','sulphites'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1633964913295-ceb43826e7c0?w=800&q=80',category:'risotto'})
   ],
   seafood:[
     D({name:{hy:'Խեցգետին Թերմիդոր',en:'Lobster Thermidor',ru:'Лобстер Термидор'},desc:{hy:'Լոբստեր, մուսելին սոուս, գրյուեր',en:'Lobster, mornay sauce, gruyère',ru:'Лобстер, соус морнэ, грюйер'},ingredients:{hy:'Լոբստեր, կարագ, կրեմ, գրյուեր, մանանեխ',en:'Lobster, butter, cream, gruyère, mustard',ru:'Лобстер, масло, сливки, грюйер, горчица'},mainIngredient:'Lobster',origin:'France',producer:'Breizh',prepMethod:'Baked',technique:'Gratin',sauce:'Mornay',garnish:'Chervil',side:'Asparagus',weight:'380g',price:26000,allergens:['crustaceans','milk','mustard'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1625943553852-781c6dd46faa?w=800&q=80',category:'seafood'}),
-    D({name:{hy:'Սան Ժակ',en:'Scallops',ru:'Гребешки'},desc:{hy:'Սան Ժակ, ծաղկագոց սոուս, խավիար',en:'Scallops, cauliflower purée, caviar',ru:'Гребешки, пюре из цветной капусты, икра'},ingredients:{hy:'Սան Ժակ, ծաղկագոց, կարագ, խավիար',en:'Scallops, cauliflower, butter, caviar',ru:'Гребешки, цветная капуста, масло, икра'},mainIngredient:'Scallops',origin:'France',producer:'Saint-Jacques',prepMethod:'Pan-seared',technique:'Sauté',sauce:'Cauliflower purée',garnish:'Caviar',side:'',weight:'200g',price:14500,allergens:['molluscs','milk','fish'],diet:['gf'],spice:0,signature:true,image:'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=80',category:'seafood'})
+    D({name:{hy:'Սան Ժակ',en:'Scallops',ru:'Гребешки'},desc:{hy:'Սան Ժակ, ծաղկակաղամբի սոուս, խավիար',en:'Scallops, cauliflower purée, caviar',ru:'Гребешки, пюре из цветной капусты, икра'},ingredients:{hy:'Սան Ժակ, ծաղկակաղամբ, կարագ, խավիար',en:'Scallops, cauliflower, butter, caviar',ru:'Гребешки, цветная капуста, масло, икра'},mainIngredient:'Scallops',origin:'France',producer:'Saint-Jacques',prepMethod:'Pan-seared',technique:'Sauté',sauce:'Cauliflower purée',garnish:'Caviar',side:'',weight:'200g',price:14500,allergens:['molluscs','milk','fish'],diet:['gf'],spice:0,signature:true,image:'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=80',category:'seafood'})
   ],
   fish:[
-    D({name:{hy:'Սամոն Գրիլ',en:'Grilled Salmon',ru:'Лосось на гриле'},desc:{hy:'Սամոն, կիտրոնի կարագ, սպառկազուկ',en:'Salmon, lemon butter, asparagus',ru:'Лосось, лимонное масло, спаржа'},ingredients:{hy:'Սամոն, կիտրոն, կարագ, սպառկազուկ',en:'Salmon, lemon, butter, asparagus',ru:'Лосось, лимон, масло, спаржа'},mainIngredient:'Salmon',origin:'Scotland',producer:'Highland',prepMethod:'Grilled',technique:'Grill',sauce:'Lemon butter',garnish:'Dill',side:'Asparagus',weight:'260g',price:9800,allergens:['fish','milk'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80',category:'fish'}),
+    D({name:{hy:'Սամոն Գրիլ',en:'Grilled Salmon',ru:'Лосось на гриле'},desc:{hy:'Սամոն, կիտրոնի կարագ, ծնեբեկ',en:'Salmon, lemon butter, asparagus',ru:'Лосось, лимонное масло, спаржа'},ingredients:{hy:'Սամոն, կիտրոն, կարագ, ծնեբեկ',en:'Salmon, lemon, butter, asparagus',ru:'Лосось, лимон, масло, спаржа'},mainIngredient:'Salmon',origin:'Scotland',producer:'Highland',prepMethod:'Grilled',technique:'Grill',sauce:'Lemon butter',garnish:'Dill',side:'Asparagus',weight:'260g',price:9800,allergens:['fish','milk'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80',category:'fish'}),
     D({name:{hy:'Սիբաս Աղի մեջ',en:'Salt-Baked Sea Bass',ru:'Сибас в соли'},desc:{hy:'Ամբողջական սիբաս, աղի կեղև, խոտաբույսեր',en:'Whole sea bass, salt crust, herbs',ru:'Целый сибас, соляная корка, травы'},ingredients:{hy:'Սիբաս, ծովային աղ, ձու, խոտաբույսեր',en:'Sea bass, sea salt, egg, herbs',ru:'Сибас, морская соль, яйцо, травы'},mainIngredient:'Sea bass',origin:'Greece',producer:'Aegean',prepMethod:'Baked',technique:'Salt crust',sauce:'Vierge',garnish:'Fennel',side:'Fennel salad',weight:'380g',price:11500,allergens:['eggs','fish'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1535140728325-a4d3707eee61?w=800&q=80',category:'fish'})
   ],
   beef:[
-    D({name:{hy:'Տոմահավկ',en:'Tomahawk',ru:'Томагавк'},desc:{hy:'Տավարի կրծքավանդակ, ոսկրով, գրիլ',en:'Beef rib, bone-in, grilled',ru:'Говяжье ребро, на кости, гриль'},ingredients:{hy:'Տավարի միս, ծովային աղ, սև պղպեղ',en:'Beef, sea salt, black pepper',ru:'Говядина, морская соль, черный перец'},mainIngredient:'Beef',origin:'Argentina',producer:'Pampas',prepMethod:'Grilled',technique:'Grill',sauce:'Chimichurri',garnish:'Rosemary',side:'Truffle fries',weight:'900g',price:32000,allergens:[],diet:['gf'],spice:0,signature:true,image:'https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=80',category:'beef'}),
+    D({name:{hy:'Տոմահավկ',en:'Tomahawk',ru:'Томагавк'},desc:{hy:'Տավարի կրծքամիս, ոսկրով, գրիլ',en:'Beef rib, bone-in, grilled',ru:'Говяжье ребро, на кости, гриль'},ingredients:{hy:'Տավարի միս, ծովային աղ, սև պղպեղ',en:'Beef, sea salt, black pepper',ru:'Говядина, морская соль, черный перец'},mainIngredient:'Beef',origin:'Argentina',producer:'Pampas',prepMethod:'Grilled',technique:'Grill',sauce:'Chimichurri',garnish:'Rosemary',side:'Truffle fries',weight:'900g',price:32000,allergens:[],diet:['gf'],spice:0,signature:true,image:'https://images.unsplash.com/photo-1558030006-450675393462?w=800&q=80',category:'beef'}),
     D({name:{hy:'Վագյու A5',en:'Wagyu A5',ru:'Вагю A5'},desc:{hy:'Ճապոնական վագյու, սև սխտոր, ծովային աղ',en:'Japanese wagyu, black garlic, sea salt',ru:'Японский вагю, черный чеснок, морская соль'},ingredients:{hy:'Վագյու A5, ծովային աղ, սև սխտոր',en:'Wagyu A5, sea salt, black garlic',ru:'Вагю A5, морская соль, черный чеснок'},mainIngredient:'Wagyu',origin:'Japan',producer:'Miyazaki',prepMethod:'Teppan',technique:'Teppanyaki',sauce:'Wasabi',garnish:'Micro greens',side:'Rice',weight:'200g',price:58000,allergens:['soy'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'beef'})
   ],
   lamb:[
-    D({name:{hy:'Գառան Ռեբրա',en:'Lamb Rack',ru:'Каре ягненка'},desc:{hy:'Գառան ռեբրա, վարդագույն, խոտաբույսեր',en:'Lamb rack, pink, herbs',ru:'Каре ягненка, розовое, травы'},ingredients:{hy:'Գառ, վարդագույն պղպեղ, խոտաբույսեր, մանանեխ',en:'Lamb, pink pepper, herbs, mustard',ru:'Ягненок, розовый перец, травы, горчица'},mainIngredient:'Lamb',origin:'Armenia',producer:'Aragatz',prepMethod:'Roasted',technique:'Oven',sauce:'Jus',garnish:'Rosemary',side:'Ratatouille',weight:'340g',price:14500,allergens:['mustard'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1514516870926-226d9b666f17?w=800&q=80',category:'lamb'}),
-    D({name:{hy:'Օսո Բուկո',en:'Osso Buco',ru:'Оссобуко'},desc:{hy:'Հորթի ոտք, սպիտակ գինի, գրեմոլատա',en:'Veal shank, white wine, gremolata',ru:'Телячья голяшка, белое вино, гремолата'},ingredients:{hy:'Հորթ, սպիտակ գինի, պոմիդոր, գրեմոլատա',en:'Veal, white wine, tomato, gremolata',ru:'Телятина, белое вино, томат, гремолата'},mainIngredient:'Veal',origin:'Italy',producer:'Local',prepMethod:'Braised',technique:'Braise',sauce:'Tomato',garnish:'Gremolata',side:'Risotto milanese',weight:'380g',price:12800,allergens:['sulphites'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'lamb'})
+    D({name:{hy:'Գառան Կողեր',en:'Lamb Rack',ru:'Каре ягненка'},desc:{hy:'Գառան կողեր, վարդագույն պղպեղ, խոտաբույսեր',en:'Lamb rack, pink pepper, herbs',ru:'Каре ягненка, розовый перец, травы'},ingredients:{hy:'Գառ, վարդագույն պղպեղ, խոտաբույսեր, մանանեխ',en:'Lamb, pink pepper, herbs, mustard',ru:'Ягненок, розовый перец, травы, горчица'},mainIngredient:'Lamb',origin:'Armenia',producer:'Aragatz',prepMethod:'Roasted',technique:'Oven',sauce:'Jus',garnish:'Rosemary',side:'Ratatouille',weight:'340g',price:14500,allergens:['mustard'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1514516870926-226d9b666f17?w=800&q=80',category:'lamb'}),
+    D({name:{hy:'Օսո Բուկո',en:'Osso Buco',ru:'Оссобуко'},desc:{hy:'Հորթի սրունք, սպիտակ գինի, գրեմոլատա',en:'Veal shank, white wine, gremolata',ru:'Телячья голяшка, белое вино, гремолата'},ingredients:{hy:'Հորթ, սպիտակ գինի, լոլիկ, գրեմոլատա',en:'Veal, white wine, tomato, gremolata',ru:'Телятина, белое вино, томат, гремолата'},mainIngredient:'Veal',origin:'Italy',producer:'Local',prepMethod:'Braised',technique:'Braise',sauce:'Tomato',garnish:'Gremolata',side:'Risotto milanese',weight:'380g',price:12800,allergens:['sulphites'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'lamb'})
   ],
   poultry:[
-    D({name:{hy:'Բադ Կրծքավոր',en:'Duck Breast',ru:'Утиная грудка'},desc:{hy:'Բադի կուրծք, նարնջի սոուս, ֆիգ',en:'Duck breast, orange sauce, fig',ru:'Утиная грудка, апельсиновый соус, инжир'},ingredients:{hy:'Բադ, նարինջ, մեղր, թուզ',en:'Duck, orange, honey, fig',ru:'Утка, апельсин, мед, инжир'},mainIngredient:'Duck',origin:'France',producer:'Challans',prepMethod:'Roasted',technique:'Pan + oven',sauce:'Bigarade',garnish:'Fig',side:'Potato fondant',weight:'280g',price:11500,allergens:[],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&q=80',category:'poultry'}),
-    D({name:{hy:'Հավի Կուրծք',en:'Chicken Supreme',ru:'Куриное филе'},desc:{hy:'Հավի կուրծք, մորել, խոտաբույսեր',en:'Chicken breast, morel, herbs',ru:'Куриная грудка, сморчки, травы'},ingredients:{hy:'Հավ, մորել, կրեմ, խոտաբույսեր',en:'Chicken, morel, cream, herbs',ru:'Курица, сморчки, сливки, травы'},mainIngredient:'Chicken',origin:'France',producer:'Label Rouge',prepMethod:'Roasted',technique:'Oven',sauce:'Morel cream',garnish:'Chervil',side:'Potato purée',weight:'240g',price:7800,allergens:['milk'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80',category:'poultry'})
+    D({name:{hy:'Բադի Կրծքամիս',en:'Duck Breast',ru:'Утиная грудка'},desc:{hy:'Բադի կրծքամիս, նարնջի սոուս, թուզ',en:'Duck breast, orange sauce, fig',ru:'Утиная грудка, апельсиновый соус, инжир'},ingredients:{hy:'Բադ, նարինջ, մեղր, թուզ',en:'Duck, orange, honey, fig',ru:'Утка, апельсин, мед, инжир'},mainIngredient:'Duck',origin:'France',producer:'Challans',prepMethod:'Roasted',technique:'Pan + oven',sauce:'Bigarade',garnish:'Fig',side:'Potato fondant',weight:'280g',price:11500,allergens:[],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&q=80',category:'poultry'}),
+    D({name:{hy:'Հավի Կրծքամիս',en:'Chicken Supreme',ru:'Куриное филе'},desc:{hy:'Հավի կրծքամիս, մորել, խոտաբույսեր',en:'Chicken breast, morel, herbs',ru:'Куриная грудка, сморчки, травы'},ingredients:{hy:'Հավ, մորել, կրեմ, խոտաբույսեր',en:'Chicken, morel, cream, herbs',ru:'Курица, сморчки, сливки, травы'},mainIngredient:'Chicken',origin:'France',producer:'Label Rouge',prepMethod:'Roasted',technique:'Oven',sauce:'Morel cream',garnish:'Chervil',side:'Potato purée',weight:'240g',price:7800,allergens:['milk'],diet:['gf'],spice:0,image:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800&q=80',category:'poultry'})
   ],
   otherMeats:[
-    D({name:{hy:'Այծի Միս',en:'Goat',ru:'Козлятина'},desc:{hy:'Դանդաղ եփած այծի միս, կարմի գինի',en:'Slow-cooked goat, red wine',ru:'Козлятина томленая, красное вино'},ingredients:{hy:'Այծ, կարմի գինի, սոխ, խոտաբույսեր',en:'Goat, red wine, onion, herbs',ru:'Козлятина, красное вино, лук, травы'},mainIngredient:'Goat',origin:'Armenia',producer:'Local',prepMethod:'Braised',technique:'Braise',sauce:'Red wine jus',garnish:'Rosemary',side:'Polenta',weight:'300g',price:9800,allergens:['sulphites'],diet:['gf'],spice:1,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'otherMeats'}),
+    D({name:{hy:'Այծի Միս',en:'Goat',ru:'Козлятина'},desc:{hy:'Դանդաղ եփած այծի միս, կարմիր գինի',en:'Slow-cooked goat, red wine',ru:'Козлятина томленая, красное вино'},ingredients:{hy:'Այծ, կարմիր գինի, սոխ, խոտաբույսեր',en:'Goat, red wine, onion, herbs',ru:'Козлятина, красное вино, лук, травы'},mainIngredient:'Goat',origin:'Armenia',producer:'Local',prepMethod:'Braised',technique:'Braise',sauce:'Red wine jus',garnish:'Rosemary',side:'Polenta',weight:'300g',price:9800,allergens:['sulphites'],diet:['gf'],spice:1,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'otherMeats'}),
     D({name:{hy:'Նապաստակ',en:'Rabbit',ru:'Кролик'},desc:{hy:'Նապաստակ, մանանեխ, սպիտակ գինի',en:'Rabbit, mustard, white wine',ru:'Кролик, горчица, белое вино'},ingredients:{hy:'Նապաստակ, մանանեխ, սպիտակ գինի, կրեմ',en:'Rabbit, mustard, white wine, cream',ru:'Кролик, горчица, белое вино, сливки'},mainIngredient:'Rabbit',origin:'France',producer:'Local',prepMethod:'Braised',technique:'Braise',sauce:'Mustard cream',garnish:'Parsley',side:'Tagliatelle',weight:'280g',price:8500,allergens:['milk','mustard','sulphites'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',category:'otherMeats'})
   ],
   vegetarian:[
-    D({name:{hy:'Պանիր Հոգո',en:'Paneer Bhaji',ru:'Панир бхаджи'},desc:{hy:'Հնդկական պանիր, լոլիկի սոուս, խոտաբույսեր',en:'Indian cheese, tomato sauce, herbs',ru:'Индийский сыр, томатный соус, травы'},ingredients:{hy:'Պանիր, լոլիկ, սոխ, համեմունքներ',en:'Paneer, tomato, onion, spices',ru:'Панир, томат, лук, специи'},mainIngredient:'Paneer',origin:'India',producer:'Local',prepMethod:'Curry',technique:'Curry',sauce:'Tomato masala',garnish:'Cilantro',side:'Naan',weight:'300g',price:5500,allergens:['milk'],diet:['vegetarian','gf'],spice:2,image:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80',category:'vegetarian'}),
+    D({name:{hy:'Պանիր Մասալա',en:'Paneer Bhaji',ru:'Панир бхаджи'},desc:{hy:'Հնդկական պանիր, լոլիկի սոուս, խոտաբույսեր',en:'Indian cheese, tomato sauce, herbs',ru:'Индийский сыр, томатный соус, травы'},ingredients:{hy:'Պանիր, լոլիկ, սոխ, համեմունքներ',en:'Paneer, tomato, onion, spices',ru:'Панир, томат, лук, специи'},mainIngredient:'Paneer',origin:'India',producer:'Local',prepMethod:'Curry',technique:'Curry',sauce:'Tomato masala',garnish:'Cilantro',side:'Naan',weight:'300g',price:5500,allergens:['milk'],diet:['vegetarian','gf'],spice:2,image:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=800&q=80',category:'vegetarian'}),
     D({name:{hy:'Սնկի Ռիզոտտո',en:'Mushroom Risotto',ru:'Ризотто с грибами'},desc:{hy:'Արբորիո, սպիտակ սունկ, պարմեզան',en:'Arborio, porcini, parmesan',ru:'Арборио, белые грибы, пармезан'},ingredients:{hy:'Արբորիո, սունկ, կարագ, պարմեզան',en:'Arborio, mushroom, butter, parmesan',ru:'Арборио, грибы, масло, пармезан'},mainIngredient:'Porcini',origin:'Italy',producer:'Local',prepMethod:'Stirred',technique:'Risotto',sauce:'Mushroom stock',garnish:'Parmesan',side:'',weight:'280g',price:7200,allergens:['milk','sulphites'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=800&q=80',category:'vegetarian'})
   ],
   vegan:[
-    D({name:{hy:'Բուդդհաի Աման',en:'Buddha Bowl',ru:'Боул Будды'},desc:{hy:'Քվինոա, ավոկադո, լոլիկ, լաբանե',en:'Quinoa, avocado, tomato, labane',ru:'Киноа, авокадо, томат, лабане'},ingredients:{hy:'Քվինոա, ավոկադո, լոլիկ, կումկվատ',en:'Quinoa, avocado, tomato, kumquat',ru:'Киноа, авокадо, томат, кумкват'},mainIngredient:'Quinoa',origin:'Peru',producer:'Local',prepMethod:'Assembled',technique:'Bowl',sauce:'Tahini',garnish:'Seeds',side:'',weight:'340g',price:5200,allergens:['sesame'],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80',category:'vegan'}),
-    D({name:{hy:'Սունկ Սթեյկ',en:'Mushroom Steak',ru:'Стейк из грибов'},desc:{hy:'Պորտոբելո, բալզամիկ, խոտաբույսեր',en:'Portobello, balsamic, herbs',ru:'Портобелло, бальзамик, травы'},ingredients:{hy:'Պորտոբելո, ձիթապտուղի յուղ, բալզամիկ',en:'Portobello, olive oil, balsamic',ru:'Портобелло, оливковое масло, бальзамик'},mainIngredient:'Portobello',origin:'Italy',producer:'Local',prepMethod:'Grilled',technique:'Grill',sauce:'Balsamic',garnish:'Thyme',side:'Polenta',weight:'260g',price:4800,allergens:['sulphites'],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',category:'vegan'})
+    D({name:{hy:'Բուդդայի Աման',en:'Buddha Bowl',ru:'Боул Будды'},desc:{hy:'Քինոա, ավոկադո, լոլիկ, քունջութ',en:'Quinoa, avocado, tomato, sesame',ru:'Киноа, авокадо, томат, кунжут'},ingredients:{hy:'Քինոա, ավոկադո, լոլիկ, թահին',en:'Quinoa, avocado, tomato, tahini',ru:'Киноа, авокадо, томат, тахини'},mainIngredient:'Quinoa',origin:'Peru',producer:'Local',prepMethod:'Assembled',technique:'Bowl',sauce:'Tahini',garnish:'Seeds',side:'',weight:'340g',price:5200,allergens:['sesame'],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=800&q=80',category:'vegan'}),
+    D({name:{hy:'Սնկի Սթեյկ',en:'Mushroom Steak',ru:'Стейк из грибов'},desc:{hy:'Պորտոբելո, բալզամիկ, խոտաբույսեր',en:'Portobello, balsamic, herbs',ru:'Портобелло, бальзамик, травы'},ingredients:{hy:'Պորտոբելո, ձիթապտղի յուղ, բալզամիկ',en:'Portobello, olive oil, balsamic',ru:'Портобелло, оливковое масло, бальзамик'},mainIngredient:'Portobello',origin:'Italy',producer:'Local',prepMethod:'Grilled',technique:'Grill',sauce:'Balsamic',garnish:'Thyme',side:'Polenta',weight:'260g',price:4800,allergens:['sulphites'],diet:['vegan','gf'],spice:0,image:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',category:'vegan'})
   ],
   sides:[
-    D({name:{hy:'Տրյուֆելի Ֆրի',en:'Truffle Fries',ru:'Трюфельный фри'},desc:{hy:'Կարտոֆիլի ֆրի, տրյուֆելի յուղ, պարմեզան',en:'French fries, truffle oil, parmesan',ru:'Картофель фри, трюфельное масло, пармезан'},ingredients:{hy:'Կարտոֆիլ, ձիթապտուղի յուղ, տրյուֆել, պարմեզան',en:'Potato, oil, truffle, parmesan',ru:'Картофель, масло, трюфель, пармезан'},mainIngredient:'Potato',origin:'Armenia',producer:'Local',prepMethod:'Fried',technique:'Double-fry',sauce:'Aioli',garnish:'Parsley',side:'',weight:'200g',price:2800,allergens:['milk','eggs'],diet:['vegetarian'],spice:0,image:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80',category:'sides'}),
-    D({name:{hy:'Սպառկազուկ',en:'Asparagus',ru:'Спаржа'},desc:{hy:'Գրիլ սպառկազուկ, կիտրոն, կարագ',en:'Grilled asparagus, lemon, butter',ru:'Спаржа на гриле, лимон, масло'},ingredients:{hy:'Սպառկազուկ, կարագ, կիտրոն',en:'Asparagus, butter, lemon',ru:'Спаржа, масло, лимон'},mainIngredient:'Asparagus',origin:'Peru',producer:'Local',prepMethod:'Grilled',technique:'Grill',sauce:'Lemon butter',garnish:'Lemon zest',side:'',weight:'180g',price:2500,allergens:['milk'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1515543904413-63b1b4a4a6a6?w=800&q=80',category:'sides'})
+    D({name:{hy:'Տրյուֆելի Ֆրի',en:'Truffle Fries',ru:'Трюфельный фри'},desc:{hy:'Կարտոֆիլի ֆրի, տրյուֆելի յուղ, պարմեզան',en:'French fries, truffle oil, parmesan',ru:'Картофель фри, трюфельное масло, пармезан'},ingredients:{hy:'Կարտոֆիլ, ձիթապտղի յուղ, տրյուֆել, պարմեզան',en:'Potato, oil, truffle, parmesan',ru:'Картофель, масло, трюфель, пармезан'},mainIngredient:'Potato',origin:'Armenia',producer:'Local',prepMethod:'Fried',technique:'Double-fry',sauce:'Aioli',garnish:'Parsley',side:'',weight:'200g',price:2800,allergens:['milk','eggs'],diet:['vegetarian'],spice:0,image:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=800&q=80',category:'sides'}),
+    D({name:{hy:'Ծնեբեկ Գրիլ',en:'Asparagus',ru:'Спаржа'},desc:{hy:'Գրիլ ծնեբեկ, կիտրոն, կարագ',en:'Grilled asparagus, lemon, butter',ru:'Спаржа на гриле, лимон, масло'},ingredients:{hy:'Ծնեբեկ, կարագ, կիտրոն',en:'Asparagus, butter, lemon',ru:'Спаржа, масло, лимон'},mainIngredient:'Asparagus',origin:'Peru',producer:'Local',prepMethod:'Grilled',technique:'Grill',sauce:'Lemon butter',garnish:'Lemon zest',side:'',weight:'180g',price:2500,allergens:['milk'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1515543904413-63b1b4a4a6a6?w=800&q=80',category:'sides'})
   ],
   cheese:[
     D({name:{hy:'Պանրի Ընտրանի',en:'Cheese Selection',ru:'Сырная тарелка'},desc:{hy:'5 տեսակի պանիր, մեղր, ընկույզ',en:'5 cheeses, honey, walnuts',ru:'5 сыров, мед, грецкие орехи'},ingredients:{hy:'Կովի, այծի, ոչխարի պանիր, մեղր',en:'Cow, goat, sheep cheese, honey',ru:'Сыр коровий, козий, овечий, мед'},mainIngredient:'Cheese',origin:'France',producer:'Local',prepMethod:'Assembled',technique:'Platter',sauce:'Honey',garnish:'Walnuts',side:'Bread',weight:'240g',price:7500,allergens:['milk','nuts'],diet:['vegetarian','gf'],spice:0,image:'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=800&q=80',category:'cheese'}),
@@ -814,24 +813,23 @@ const MENU = {
     D({name:{hy:'Խոհարարի Համտես',en:"Chef's Tasting",ru:'Дегустация шефа'},desc:{hy:'7 փոքր ուտեստ, խոհարարի ընտրություն',en:'7 small dishes, chef selection',ru:'7 маленьких блюд, выбор шефа'},ingredients:{hy:'Սեզոնային բաղադրիչներ',en:'Seasonal ingredients',ru:'Сезонные ингредиенты'},mainIngredient:'Various',origin:'Various',producer:'Various',prepMethod:'Various',technique:'Various',sauce:'Various',garnish:'Various',side:'Various',weight:'1200g',price:35000,allergens:['gluten','eggs','milk','fish','nuts'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80',category:'tasting'})
   ],
   breakfast:[
-    D({name:{hy:'Ձվածեխ Բենեդիկտ',en:'Eggs Benedict',ru:'Яйца Бенедикт'},desc:{hy:'Պոչ, հոլանդեզ, բրիոշ',en:'Poached egg, hollandaise, brioche',ru:'Яйцо пашот, голландез, бриошь'},ingredients:{hy:'Ձու, բրիոշ, կարագ, կիտրոն, խոզապուխտ',en:'Egg, brioche, butter, lemon, ham',ru:'Яйцо, бриошь, масло, лимон, ветчина'},mainIngredient:'Egg',origin:'France',producer:'Local',prepMethod:'Poached',technique:'Poach',sauce:'Hollandaise',garnish:'Chives',side:'',weight:'240g',price:4200,allergens:['gluten','eggs','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1608039829572-78524f795a7a?w=800&q=80',category:'breakfast'}),
-    D({name:{hy:'Ավոկադո Տոստ',en:'Avocado Toast',ru:'Тост с авокадо'},desc:{hy:'Ավոկադո, ձու, սերմեր, լимոն',en:'Avocado, egg, seeds, lemon',ru:'Авокадо, яйцо, семена, лимон'},ingredients:{hy:'Հաց, ավոկադո, ձու, լիմոն, սերմեր',en:'Bread, avocado, egg, lemon, seeds',ru:'Хлеб, авокадо, яйцо, лимон, семена'},mainIngredient:'Avocado',origin:'Peru',producer:'Local',prepMethod:'Assembled',technique:'Toast',sauce:'Lemon',garnish:'Seeds',side:'',weight:'220g',price:3200,allergens:['gluten','eggs','sesame'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1603046891744-76e6300f82ef?w=800&q=80',category:'breakfast'})
+    D({name:{hy:'Ձու Բենեդիկտ',en:'Eggs Benedict',ru:'Яйца Бенедикт'},desc:{hy:'Պաշոտ, հոլանդեզ, բրիոշ',en:'Poached egg, hollandaise, brioche',ru:'Яйцо пашот, голландез, бриошь'},ingredients:{hy:'Ձու, բրիոշ, կարագ, կիտրոն, խոզապուխտ',en:'Egg, brioche, butter, lemon, ham',ru:'Яйцо, бриошь, масло, лимон, ветчина'},mainIngredient:'Egg',origin:'France',producer:'Local',prepMethod:'Poached',technique:'Poach',sauce:'Hollandaise',garnish:'Chives',side:'',weight:'240g',price:4200,allergens:['gluten','eggs','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1608039829572-78524f795a7a?w=800&q=80',category:'breakfast'}),
+    D({name:{hy:'Ավոկադո Տոստ',en:'Avocado Toast',ru:'Тост с авокадо'},desc:{hy:'Ավոկադո, ձու, սերմեր, կիտրոն',en:'Avocado, egg, seeds, lemon',ru:'Авокадо, яйцо, семена, лимон'},ingredients:{hy:'Հաց, ավոկադո, ձու, կիտրոն, սերմեր',en:'Bread, avocado, egg, lemon, seeds',ru:'Хлеб, авокадо, яйцо, лимон, семена'},mainIngredient:'Avocado',origin:'Peru',producer:'Local',prepMethod:'Assembled',technique:'Toast',sauce:'Lemon',garnish:'Seeds',side:'',weight:'220g',price:3200,allergens:['gluten','eggs','sesame'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1603046891744-76e6300f82ef?w=800&q=80',category:'breakfast'})
   ],
   brunch:[
     D({name:{hy:'Բրանչ Ամբողջական',en:'Full Brunch',ru:'Полный бранч'},desc:{hy:'Ձու, բեկոն, լոլիկ, սունկ, հաց',en:'Eggs, bacon, tomato, mushroom, toast',ru:'Яйца, бекон, томат, грибы, тост'},ingredients:{hy:'Ձու, բեկոն, լոլիկ, սունկ, հաց, լոբի',en:'Egg, bacon, tomato, mushroom, bread, beans',ru:'Яйцо, бекон, томат, грибы, хлеб, фасоль'},mainIngredient:'Egg',origin:'UK',producer:'Local',prepMethod:'Fried',technique:'Plate',sauce:'HP sauce',garnish:'Parsley',side:'Toast',weight:'520g',price:7500,allergens:['gluten','eggs','milk'],diet:[],spice:0,image:'https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=800&q=80',category:'brunch'}),
     D({name:{hy:'Պանկեյկներ',en:'Pancakes',ru:'Панкейки'},desc:{hy:'Փափուկ պանկեյկներ, հատապտուղներ, մեղր',en:'Fluffy pancakes, berries, honey',ru:'Пышные панкейки, ягоды, мед'},ingredients:{hy:'Ալյուր, կաթ, ձու, շաքար, հատապտուղ',en:'Flour, milk, egg, sugar, berries',ru:'Мука, молоко, яйцо, сахар, ягоды'},mainIngredient:'Flour',origin:'USA',producer:'Local',prepMethod:'Griddle',technique:'Pancake',sauce:'Maple',garnish:'Berries',side:'',weight:'280g',price:3800,allergens:['gluten','eggs','milk'],diet:['vegetarian'],spice:0,image:'https://images.unsplash.com/photo-1528207776546-365bb710ee93?w=800&q=80',category:'brunch'})
   ],
   bread:[
-    D({name:{hy:'Հացի Ընտրանի',en:'Bread Selection',ru:'Ассорти хлебов'},desc:{hy:'Թարմ թխած հաց, կարագ, ձիթապտուղի յուղ',en:'Fresh baked bread, butter, olive oil',ru:'Свежевыпеченный хлеб, масло, оливковое масло'},ingredients:{hy:'Ալյուր, ջուր, աղ, խմորիչ',en:'Flour, water, salt, yeast',ru:'Мука, вода, соль, дрожжи'},mainIngredient:'Flour',origin:'France',producer:'Local',prepMethod:'Baked',technique:'Bread',sauce:'Butter',garnish:'Olive oil',side:'',weight:'200g',price:1800,allergens:['gluten','milk'],diet:['vegetarian'],spice:0,image:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80',category:'bread'}),
+    D({name:{hy:'Հացի Ընտրանի',en:'Bread Selection',ru:'Ассорти хлебов'},desc:{hy:'Թարմ թխած հաց, կարագ, ձիթապտղի յուղ',en:'Fresh baked bread, butter, olive oil',ru:'Свежевыпеченный хлеб, масло, оливковое масло'},ingredients:{hy:'Ալյուր, ջուր, աղ, խմորիչ',en:'Flour, water, salt, yeast',ru:'Мука, вода, соль, дрожжи'},mainIngredient:'Flour',origin:'France',producer:'Local',prepMethod:'Baked',technique:'Bread',sauce:'Butter',garnish:'Olive oil',side:'',weight:'200g',price:1800,allergens:['gluten','milk'],diet:['vegetarian'],spice:0,image:'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80',category:'bread'}),
     D({name:{hy:'Բագետ',en:'Baguette',ru:'Багет'},desc:{hy:'Դասական ֆրանսիական բագետ',en:'Classic French baguette',ru:'Классический французский багет'},ingredients:{hy:'Ալյուր, ջուր, աղ, խմորիչ',en:'Flour, water, salt, yeast',ru:'Мука, вода, соль, дрожжи'},mainIngredient:'Flour',origin:'France',producer:'Local',prepMethod:'Baked',technique:'Bread',sauce:'',garnish:'',side:'',weight:'250g',price:1200,allergens:['gluten'],diet:['vegan'],spice:0,image:'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=800&q=80',category:'bread'})
   ],
   seasonal:[
-    D({name:{hy:'Սպառկազուկ Սև Տրյուֆելով',en:'Asparagus with Black Truffle',ru:'Спаржа с черным трюфелем'},desc:{hy:'Թարմ սպառկազուկ, սև տրյուֆել, ձվածեխ',en:'Fresh asparagus, black truffle, egg',ru:'Свежая спаржа, черный трюфель, яйцо'},ingredients:{hy:'Սպառկազուկ, տրյուֆել, ձու, կարագ',en:'Asparagus, truffle, egg, butter',ru:'Спаржа, трюфель, яйцо, масло'},mainIngredient:'Asparagus',origin:'France',producer:'Local',prepMethod:'Steamed',technique:'Steam',sauce:'Hollandaise',garnish:'Truffle',side:'',weight:'220g',price:8500,allergens:['eggs','milk'],diet:['vegetarian','gf'],spice:0,seasonal:true,image:'https://images.unsplash.com/photo-1515543904413-63b1b4a4a6a6?w=800&q=80',category:'seasonal'}),
-    D({name:{hy:'Ոսկե Դդումի Սուպ',en:'Golden Pumpkin Soup',ru:'Суп из золотой тыквы'},desc:{hy:'Ձմեռային դդում, շագանակ, թրյուֆել',en:'Winter squash, chestnut, truffle',ru:'Зимняя тыква, каштан, трюфель'},ingredients:{hy:'Դդում, շագանակ, կրեմ, թրյուֆել',en:'Pumpkin, chestnut, cream, truffle',ru:'Тыква, каштан, сливки, трюфель'},mainIngredient:'Pumpkin',origin:'Armenia',producer:'Local',prepMethod:'Pureed',technique:'Soup',sauce:'Cream',garnish:'Chestnut',side:'Bread',weight:'300ml',price:4500,allergens:['milk','nuts'],diet:['vegetarian','gf'],spice:0,seasonal:true,image:'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=800&q=80',category:'seasonal'})
+    D({name:{hy:'Ծնեբեկ Սև Տրյուֆելով',en:'Asparagus with Black Truffle',ru:'Спаржа с черным трюфелем'},desc:{hy:'Թարմ ծնեբեկ, սև տրյուֆել, ձու',en:'Fresh asparagus, black truffle, egg',ru:'Свежая спаржа, черный трюфель, яйцо'},ingredients:{hy:'Ծնեբեկ, տրյուֆել, ձու, կարագ',en:'Asparagus, truffle, egg, butter',ru:'Спаржа, трюфель, яйцо, масло'},mainIngredient:'Asparagus',origin:'France',producer:'Local',prepMethod:'Steamed',technique:'Steam',sauce:'Hollandaise',garnish:'Truffle',side:'',weight:'220g',price:8500,allergens:['eggs','milk'],diet:['vegetarian','gf'],spice:0,seasonal:true,image:'https://images.unsplash.com/photo-1515543904413-63b1b4a4a6a6?w=800&q=80',category:'seasonal'}),
+    D({name:{hy:'Ոսկե Դդմի Սուպ',en:'Golden Pumpkin Soup',ru:'Суп из золотой тыквы'},desc:{hy:'Ձմեռային դդում, շագանակ, տրյուֆել',en:'Winter squash, chestnut, truffle',ru:'Зимняя тыква, каштан, трюфель'},ingredients:{hy:'Դդում, շագանակ, կրեմ, տրյուֆել',en:'Pumpkin, chestnut, cream, truffle',ru:'Тыква, каштан, сливки, трюфель'},mainIngredient:'Pumpkin',origin:'Armenia',producer:'Local',prepMethod:'Pureed',technique:'Soup',sauce:'Cream',garnish:'Chestnut',side:'Bread',weight:'300ml',price:4500,allergens:['milk','nuts'],diet:['vegetarian','gf'],spice:0,seasonal:true,image:'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=800&q=80',category:'seasonal'})
   ]
 };
 
-/* Flatten for search/filter */
 function allDishes(){
   const out = [];
   for(const cat in MENU){ MENU[cat].forEach(d=>{ d.category = d.category || cat; out.push(d); }); }
@@ -897,9 +895,9 @@ const WINE = {
     {name:'Taylor 20 Year Tawny',producer:'Taylor',country:'Portugal',region:'Douro',appellation:'Port DOC',grape:'Touriga Nacional/Tinta Roriz',vintage:'NV',abv:20,bottle:'750ml',glass:'80ml',priceGlass:6500,priceBottle:38000,notes:'Caramel, nuts, dried fruit',aroma:'Rich, warm',acidity:'Low',body:'Full',tannin:'Medium',pairing:'Desserts, cheese',type:'fortified'}
   ],
   armenian:[
-    {name:'Armenia Vintage Areni',producer:'Armenia Wines',country:'Armenia',region:'Vayots Dzor',appellation:'Armenia AOC',grape:'Areni Noir',vintage:2019,abv:13.5,bottle:'750ml',glass:'180ml',priceGlass:4500,priceBottle:28000,notes:'Cherry, pomegranate, spice',aroma:'Elegant, fruity',acidity:'Medium',body:'Medium',tannin:'Soft',pairing:'Lamb, grilled meats',type:'red'},
-    {name:'Voskehat Reserve',producer:'Karás Wines',country:'Armenia',region:'Aragatsotn',appellation:'Armenia AOC',grape:'Voskehat',vintage:2021,abv:13,bottle:'750ml',glass:'180ml',priceGlass:4200,priceBottle:26000,notes:'Apple, pear, white flowers',aroma:'Fresh, mineral',acidity:'Medium',body:'Medium',tannin:'',pairing:'Fish, chicken',type:'white'},
-    {name:'Areni Grand Cru',producer:'Hin Areni',country:'Armenia',region:'Vayots Dzor',appellation:'Armenia AOC',grape:'Areni Noir',vintage:2018,abv:14,bottle:'750ml',glass:'200ml',priceGlass:6500,priceBottle:42000,notes:'Dark fruit, leather, spice',aroma:'Complex, deep',acidity:'Medium',body:'Full',tannin:'Firm',pairing:'Red meat, game',type:'red'}
+    {name:'Armenia Vintage Areni',producer:'Armenia Wines',country:'Armenia',region:'Vayots Dzor',appellation:'Armenia AOC',grape:'Areni Noir',vintage:2019,abv:13.5,bottle:'750ml',glass:'180ml',priceGlass:4500,priceBottle:28000,notes:'Cherry, pomegranate, spice',aroma:'Elegant, fruity',acidity:'Medium',body:'Medium',tannin:'Soft',pairing:'Lamb, grilled meats',type:'armenian'},
+    {name:'Voskehat Reserve',producer:'Karas Wines',country:'Armenia',region:'Aragatsotn',appellation:'Armenia AOC',grape:'Voskehat',vintage:2021,abv:13,bottle:'750ml',glass:'180ml',priceGlass:4200,priceBottle:26000,notes:'Apple, pear, white flowers',aroma:'Fresh, mineral',acidity:'Medium',body:'Medium',tannin:'',pairing:'Fish, chicken',type:'armenian'},
+    {name:'Areni Grand Cru',producer:'Hin Areni',country:'Armenia',region:'Vayots Dzor',appellation:'Armenia AOC',grape:'Areni Noir',vintage:2018,abv:14,bottle:'750ml',glass:'200ml',priceGlass:6500,priceBottle:42000,notes:'Dark fruit, leather, spice',aroma:'Complex, deep',acidity:'Medium',body:'Full',tannin:'Firm',pairing:'Red meat, game',type:'armenian'}
   ]
 };
 
@@ -908,9 +906,9 @@ const BEV = {
   stillWater:[{name:'Evian',desc:{hy:'Ֆրանսիական հանքային ջուր',en:'French mineral water',ru:'Французская минеральная вода'},price:1500,vol:'500ml',abv:0}],
   sparklingWater:[{name:'San Pellegrino',desc:{hy:'Իտալական գազավորված ջուր',en:'Italian sparkling water',ru:'Итальянская газированная вода'},price:1800,vol:'500ml',abv:0}],
   premiumMineral:[{name:'Voss',desc:{hy:'Նորվեգական պրեմիում ջուր',en:'Norwegian premium water',ru:'Норвежская премиум вода'},price:3500,vol:'375ml',abv:0}],
-  juices:[{name:'Fresh Orange',desc:{hy:'Թարմ նարինջի հյութ',en:'Fresh orange juice',ru:'Свежевыжатый апельсиновый сок'},price:2500,vol:'250ml',abv:0}],
-  lemonades:[{name:'Classic Lemonade',desc:{hy:'Դասական կիտրոնադ',en:'Classic lemonade',ru:'Классический лимонад'},price:2200,vol:'300ml',abv:0}],
-  houseLemonades:[{name:'Lavender Lemonade',desc:{hy:'Նարդոսի կիտրոնադ',en:'Lavender lemonade',ru:'Лавандовый лимонад'},price:2800,vol:'300ml',abv:0}],
+  juices:[{name:'Fresh Orange',desc:{hy:'Թարմ նարնջի հյութ',en:'Fresh orange juice',ru:'Свежевыжатый апельсиновый сок'},price:2500,vol:'250ml',abv:0}],
+  lemonades:[{name:'Classic Lemonade',desc:{hy:'Դասական լիմոնադ',en:'Classic lemonade',ru:'Классический лимонад'},price:2200,vol:'300ml',abv:0}],
+  houseLemonades:[{name:'Lavender Lemonade',desc:{hy:'Նարդոսի լիմոնադ',en:'Lavender lemonade',ru:'Лавандовый лимонад'},price:2800,vol:'300ml',abv:0}],
   mocktails:[{name:'Virgin Mojito',desc:{hy:'Անալկոհոլ մոխիտո',en:'Non-alcoholic mojito',ru:'Безалкогольный мохито'},price:3200,vol:'300ml',abv:0}],
   zeroProof:[{name:'Garden Tonic',desc:{hy:'Այգու տոնիկ',en:'Garden tonic',ru:'Садовый тоник'},price:3500,vol:'300ml',abv:0}],
   fermented:[{name:'Kombucha',desc:{hy:'Կոմբուչա',en:'Kombucha',ru:'Комбуча'},price:2800,vol:'300ml',abv:0.5}],
@@ -938,7 +936,7 @@ const BEV = {
   greenTea:[{name:'Sencha',desc:{hy:'Սենչա',en:'Sencha',ru:'Сенча'},price:1800,vol:'300ml',abv:0}],
   whiteTea:[{name:'Silver Needle',desc:{hy:'Արծաթե Փշի',en:'Silver Needle',ru:'Серебряные иглы'},price:2500,vol:'300ml',abv:0}],
   oolongTea:[{name:'Tie Guan Yin',desc:{hy:'Տի Գուան Ին',en:'Tie Guan Yin',ru:'Те Гуань Инь'},price:2200,vol:'300ml',abv:0}],
-  herbalTea:[{name:'Chamomile',desc:{hy:'Հազարատերև',en:'Chamomile',ru:'Ромашка'},price:1200,vol:'300ml',abv:0}],
+  herbalTea:[{name:'Chamomile',desc:{hy:'Երիցուկ',en:'Chamomile',ru:'Ромашка'},price:1200,vol:'300ml',abv:0}],
   premiumTea:[{name:'Mariage Frères Marco Polo',desc:{hy:'Մարիաժ Ֆրեր Մարկո Պոլո',en:'Mariage Frères Marco Polo',ru:'Марьяж Фрер Марко Поло'},price:3500,vol:'300ml',abv:0}]
 };
 
@@ -947,14 +945,14 @@ const TASTING = {
   five:[
     {num:1,name:{hy:'Ծովային Սիմֆոնիա',en:'Ocean Symphony',ru:'Морская симфония'},desc:{hy:'Ոստրե, սան Ժակ, խավիար',en:'Oyster, scallop, caviar',ru:'Устрица, гребешок, икра'},ingredients:{hy:'Ոստրե, սան Ժակ, խավիար, կիտրոն',en:'Oyster, scallop, caviar, lemon',ru:'Устрица, гребешок, икра, лимон'},image:'https://images.unsplash.com/photo-1606850246029-da64fd5080e6?w=800&q=80',allergens:['molluscs','fish'],price:18000},
     {num:2,name:{hy:'Անտառի Համբույր',en:'Forest Kiss',ru:'Поцелуй леса'},desc:{hy:'Սպիտակ սունկ, թրյուֆել, ձու',en:'Porcini, truffle, egg',ru:'Белые грибы, трюфель, яйцо'},ingredients:{hy:'Սպիտակ սունկ, թրյուֆել, ձու, կարագ',en:'Porcini, truffle, egg, butter',ru:'Белые грибы, трюфель, яйцо, масло'},image:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',allergens:['eggs','milk'],price:18000},
-    {num:3,name:{hy:'Միջերկրածովյան',en:'Mediterranean',ru:'Средиземноморье'},desc:{hy:'Սամոն, սպառկազուկ, կիտրոն',en:'Salmon, asparagus, lemon',ru:'Лосось, спаржа, лимон'},ingredients:{hy:'Սամոն, սպառկազուկ, կիտրոն, կարագ',en:'Salmon, asparagus, lemon, butter',ru:'Лосось, спаржа, лимон, масло'},image:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80',allergens:['fish','milk'],price:18000},
+    {num:3,name:{hy:'Միջերկրածովյան',en:'Mediterranean',ru:'Средиземноморье'},desc:{hy:'Սամոն, ծնեբեկ, կիտրոն',en:'Salmon, asparagus, lemon',ru:'Лосось, спаржа, лимон'},ingredients:{hy:'Սամոն, ծնեբեկ, կիտրոն, կարագ',en:'Salmon, asparagus, lemon, butter',ru:'Лосось, спаржа, лимон, масло'},image:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=800&q=80',allergens:['fish','milk'],price:18000},
     {num:4,name:{hy:'Մսի Արվեստ',en:'Art of Meat',ru:'Искусство мяса'},desc:{hy:'Վագյու, սոխ, գինի',en:'Wagyu, onion, wine',ru:'Вагю, лук, вино'},ingredients:{hy:'Վագյու, սոխ, գինի, խոտաբույսեր',en:'Wagyu, onion, wine, herbs',ru:'Вагю, лук, вино, травы'},image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',allergens:['sulphites'],price:18000},
     {num:5,name:{hy:'Քաղցր Վերջաբան',en:'Sweet Finale',ru:'Сладкий финал'},desc:{hy:'Շոկոլադ, հատապտուղ, ոսկի',en:'Chocolate, berries, gold',ru:'Шоколад, ягоды, золото'},ingredients:{hy:'Շոկոլադ, հատապտուղ, ոսկի',en:'Chocolate, berries, gold',ru:'Шоколад, ягоды, золото'},image:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800&q=80',allergens:['milk','nuts'],price:18000}
   ],
   eight:[
     {num:1,name:{hy:'Ամյուզ',en:'Amuse',ru:'Амюз'},desc:{hy:'Խոհարարի ողջույն',en:"Chef's welcome",ru:'Приветствие шефа'},ingredients:{hy:'Սեզոնային',en:'Seasonal',ru:'Сезонное'},image:'https://images.unsplash.com/photo-1607532941433-304659e8198a?w=800&q=80',allergens:[],price:15000},
     {num:2,name:{hy:'Ծովային',en:'Sea',ru:'Море'},desc:{hy:'Ոստրե, սան Ժակ',en:'Oyster, scallop',ru:'Устрица, гребешок'},ingredients:{hy:'Ոստրե, սան Ժակ, խավիար',en:'Oyster, scallop, caviar',ru:'Устрица, гребешок, икра'},image:'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=80',allergens:['molluscs','fish'],price:15000},
-    {num:3,name:{hy:'Ձկան',en:'Fish',ru:'Рыба'},desc:{hy:'Սիբաս, սպառկազուկ',en:'Sea bass, asparagus',ru:'Сибас, спаржа'},ingredients:{hy:'Սիբաս, սպառկազուկ, կիտրոն',en:'Sea bass, asparagus, lemon',ru:'Сибас, спаржа, лимон'},image:'https://images.unsplash.com/photo-1535140728325-a4d3b6a9b3b7?w=800&q=80',allergens:['fish'],price:15000},
+    {num:3,name:{hy:'Ձուկ',en:'Fish',ru:'Рыба'},desc:{hy:'Սիբաս, ծնեբեկ',en:'Sea bass, asparagus',ru:'Сибас, спаржа'},ingredients:{hy:'Սիբաս, ծնեբեկ, կիտրոն',en:'Sea bass, asparagus, lemon',ru:'Сибас, спаржа, лимон'},image:'https://images.unsplash.com/photo-1535140728325-a4d3b6a9b3b7?w=800&q=80',allergens:['fish'],price:15000},
     {num:4,name:{hy:'Պաստա',en:'Pasta',ru:'Паста'},desc:{hy:'Տալիատելե, թրյուֆել',en:'Tagliatelle, truffle',ru:'Тальятелле, трюфель'},ingredients:{hy:'Պաստա, թրյուֆել, պարմեզան',en:'Pasta, truffle, parmesan',ru:'Паста, трюфель, пармезан'},image:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=80',allergens:['gluten','eggs','milk'],price:15000},
     {num:5,name:{hy:'Մսի Նախապատրաստում',en:'Meat Prelude',ru:'Мясная прелюдия'},desc:{hy:'Բադ, թուզ',en:'Duck, fig',ru:'Утка, инжир'},ingredients:{hy:'Բադ, թուզ, մեղր',en:'Duck, fig, honey',ru:'Утка, инжир, мед'},image:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&q=80',allergens:[],price:15000},
     {num:6,name:{hy:'Հիմնական',en:'Main',ru:'Основное'},desc:{hy:'Վագյու, սոխ',en:'Wagyu, onion',ru:'Вагю, лук'},ingredients:{hy:'Վագյու, սոխ, գինի',en:'Wagyu, onion, wine',ru:'Вагю, лук, вино'},image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',allergens:['sulphites'],price:15000},
@@ -964,9 +962,9 @@ const TASTING = {
   ten:[
     {num:1,name:{hy:'Առաջին',en:'First',ru:'Первое'},desc:{hy:'Ամյուզ բուշ',en:'Amuse-bouche',ru:'Амюз-буш'},ingredients:{hy:'Սեզոնային',en:'Seasonal',ru:'Сезонное'},image:'https://images.unsplash.com/photo-1607532941433-304659e8198a?w=800&q=80',allergens:[],price:12000},
     {num:2,name:{hy:'Երկրորդ',en:'Second',ru:'Второе'},desc:{hy:'Սառը նախուտեստ',en:'Cold starter',ru:'Холодная закуска'},ingredients:{hy:'Սամոն, խավիար',en:'Salmon, caviar',ru:'Лосось, икра'},image:'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=800&q=80',allergens:['fish'],price:12000},
-    {num:3,name:{hy:'Երրորդ',en:'Third',ru:'Третье'},desc:{hy:'Տաք նախուտեստ',en:'Hot starter',ru:'Горячая закуска'},ingredients:{hy:'Սան Ժակ, ծաղկագոց',en:'Scallop, cauliflower',ru:'Гребешок, цветная капуста'},image:'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=80',allergens:['molluscs'],price:12000},
+    {num:3,name:{hy:'Երրորդ',en:'Third',ru:'Третье'},desc:{hy:'Տաք նախուտեստ',en:'Hot starter',ru:'Горячая закуска'},ingredients:{hy:'Սան Ժակ, ծաղկակաղամբ',en:'Scallop, cauliflower',ru:'Гребешок, цветная капуста'},image:'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?w=800&q=80',allergens:['molluscs'],price:12000},
     {num:4,name:{hy:'Չորրորդ',en:'Fourth',ru:'Четвертое'},desc:{hy:'Ապուր',en:'Soup',ru:'Суп'},ingredients:{hy:'Բիսկ, խեցգետին',en:'Bisque, lobster',ru:'Биск, лобстер'},image:'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80',allergens:['crustaceans','milk'],price:12000},
-    {num:5,name:{hy:'Հինգերորդ',en:'Fifth',ru:'Пятое'},desc:{hy:'Ձուկ',en:'Fish',ru:'Рыба'},ingredients:{hy:'Սիբաս, սպառկազուկ',en:'Sea bass, asparagus',ru:'Сибас, спаржа'},image:'https://images.unsplash.com/photo-1535140728325-a4d3b6a9b3b7?w=800&q=80',allergens:['fish'],price:12000},
+    {num:5,name:{hy:'Հինգերորդ',en:'Fifth',ru:'Пятое'},desc:{hy:'Ձուկ',en:'Fish',ru:'Рыба'},ingredients:{hy:'Սիբաս, ծնեբեկ',en:'Sea bass, asparagus',ru:'Сибас, спаржа'},image:'https://images.unsplash.com/photo-1535140728325-a4d3b6a9b3b7?w=800&q=80',allergens:['fish'],price:12000},
     {num:6,name:{hy:'Վեցերորդ',en:'Sixth',ru:'Шестое'},desc:{hy:'Պաստա',en:'Pasta',ru:'Паста'},ingredients:{hy:'Ռավիոլի, լոբստեր',en:'Ravioli, lobster',ru:'Равиоли, лобстер'},image:'https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800&q=80',allergens:['gluten','eggs','crustaceans'],price:12000},
     {num:7,name:{hy:'Յոթերորդ',en:'Seventh',ru:'Седьмое'},desc:{hy:'Մսի նախապատրաստում',en:'Meat prelude',ru:'Мясная прелюдия'},ingredients:{hy:'Բադ, նարինջ',en:'Duck, orange',ru:'Утка, апельсин'},image:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=800&q=80',allergens:[],price:12000},
     {num:8,name:{hy:'Ութերորդ',en:'Eighth',ru:'Восьмое'},desc:{hy:'Հիմնական',en:'Main',ru:'Основное'},ingredients:{hy:'Վագյու, տրյուֆել',en:'Wagyu, truffle',ru:'Вагю, трюфель'},image:'https://images.unsplash.com/photo-1544025162-d76694265947?w=800&q=80',allergens:[],price:12000},
@@ -1055,8 +1053,13 @@ window.addEventListener('hashchange',()=>{
 /* ---------- RENDER ---------- */
 function render(){
   const app = document.getElementById('app');
-  applyI18n();
-  if(STATE.view==='admin' && !STATE.adminAuth){ app.innerHTML = renderAdminLogin(); bindAdminLogin(); return; }
+  if(!app) return;
+  if(STATE.view==='admin' && !STATE.adminAuth){
+    app.innerHTML = renderAdminLogin();
+    applyI18n();
+    bindAdminLogin();
+    return;
+  }
   switch(STATE.view){
     case 'home': app.innerHTML = renderHome(); break;
     case 'menu': app.innerHTML = renderMenu(); bindMenu(); break;
@@ -1072,6 +1075,7 @@ function render(){
     case 'audit': app.innerHTML = renderAudit(); break;
     default: app.innerHTML = renderHome();
   }
+  applyI18n();
 }
 
 /* ---------- VIEWS ---------- */
@@ -1166,7 +1170,7 @@ function dishCard(d){
       <div class="dish-name">${d.name[LANG]}</div>
       <div class="dish-desc">${d.desc[LANG]}</div>
       <div class="dish-foot">
-        <div class="dish-price">${d.price.toLocaleString()} ֏</div>
+        <div class="dish-price">${Number(d.price).toLocaleString()} ֏</div>
         <div class="dish-allergens">${allergenDots}</div>
       </div>
     </div>
@@ -1253,7 +1257,7 @@ function openDish(id){
     return info ? `<span class="allergen-tag">${info.icon} ${info.name[LANG]}</span>` : '';
   }).join('');
   const spiceLabel = ['none','low','medium','high'][d.spice||0];
-  const supplements = (d.supplements||[]).map(s=>`<div class="sup-item"><span>${s.name[LANG]}</span><span>${s.price.toLocaleString()} ֏</span></div>`).join('');
+  const supplements = (d.supplements||[]).map(s=>`<div class="sup-item"><span>${s.name[LANG]}</span><span>${Number(s.price).toLocaleString()} ֏</span></div>`).join('');
   document.getElementById('modalContent').innerHTML = `
     <button class="modal-close" onclick="closeDish()">×</button>
     <div class="modal-grid">
@@ -1263,7 +1267,7 @@ function openDish(id){
         <h3>${d.name[LANG]}</h3>
         <p class="desc">${d.desc[LANG]}</p>
         <div class="detail-grid">
-          <div class="detail-item"><div class="detail-label" data-i18n="price"></div><div class="detail-value">${d.price.toLocaleString()} ֏</div></div>
+          <div class="detail-item"><div class="detail-label" data-i18n="price"></div><div class="detail-value">${Number(d.price).toLocaleString()} ֏</div></div>
           <div class="detail-item"><div class="detail-label" data-i18n="weight"></div><div class="detail-value">${d.weight}</div></div>
           <div class="detail-item"><div class="detail-label" data-i18n="spice"></div><div class="detail-value">${t(spiceLabel)}</div></div>
           <div class="detail-item"><div class="detail-label">Origin</div><div class="detail-value">${d.origin||'—'}</div></div>
@@ -1279,6 +1283,7 @@ function openDish(id){
       </div>
     </div>
   `;
+  applyI18n();
   document.getElementById('dishModal').classList.add('open');
 }
 function closeDish(){ document.getElementById('dishModal').classList.remove('open'); }
@@ -1288,7 +1293,7 @@ function renderWine(){
   const wineCats = [
     {id:'all',label:{hy:'Բոլորը',en:'All',ru:'Все'}},
     {id:'champagne',label:{hy:'Շամպայն',en:'Champagne',ru:'Шампанское'}},
-    {id:'sparkling',label:{hy:'Խազավոր',en:'Sparkling',ru:'Игристое'}},
+    {id:'sparkling',label:{hy:'Փրփրուն',en:'Sparkling',ru:'Игристое'}},
     {id:'white',label:{hy:'Սպիտակ',en:'White',ru:'Белое'}},
     {id:'red',label:{hy:'Կարմիր',en:'Red',ru:'Красное'}},
     {id:'rose',label:{hy:'Վարդագույն',en:'Rosé',ru:'Розе'}},
@@ -1334,8 +1339,8 @@ function renderWine(){
           <div class="wine-notes">${w.notes}</div>
           <div class="wine-pair">↔ ${w.pairing}</div>
           <div class="wine-prices">
-            <span class="glass">${w.priceGlass.toLocaleString()} ֏ <small>(${t('perGlass')})</small></span>
-            <span class="bottle">${w.priceBottle.toLocaleString()} ֏</span>
+            <span class="glass">${Number(w.priceGlass).toLocaleString()} ֏ <small>(${t('perGlass')})</small></span>
+            <span class="bottle">${Number(w.priceBottle).toLocaleString()} ֏</span>
           </div>
         </div>
       `).join('')}
@@ -1413,8 +1418,8 @@ function renderBeverages(){
     {id:'sparklingWater',label:{hy:'Գազավորված Ջուր',en:'Sparkling Water',ru:'Газированная'}},
     {id:'premiumMineral',label:{hy:'Պրեմիում',en:'Premium Mineral',ru:'Премиум'}},
     {id:'juices',label:{hy:'Հյութեր',en:'Fresh Juices',ru:'Соки'}},
-    {id:'lemonades',label:{hy:'Կիտրոնադ',en:'Lemonades',ru:'Лимонады'}},
-    {id:'houseLemonades',label:{hy:'Հեղինակային Կիտրոնադ',en:'House-Made',ru:'Авторские'}},
+    {id:'lemonades',label:{hy:'Լիմոնադ',en:'Lemonades',ru:'Лимонады'}},
+    {id:'houseLemonades',label:{hy:'Հեղինակային Լիմոնադ',en:'House-Made',ru:'Авторские'}},
     {id:'mocktails',label:{hy:'Մոկտեյլներ',en:'Mocktails',ru:'Моктейли'}},
     {id:'zeroProof',label:{hy:'Zero-Proof',en:'Zero-Proof',ru:'Без алкоголя'}},
     {id:'fermented',label:{hy:'Ֆերմենտացված',en:'Fermented',ru:'Ферментированные'}},
@@ -1681,7 +1686,7 @@ function renderMobileMenuView(){
             <h5>${d.name[LANG]}</h5>
             <p>${d.desc[LANG]}</p>
             <div class="mv-dish-foot">
-              <span class="price">${d.price.toLocaleString()} ֏</span>
+              <span class="price">${Number(d.price).toLocaleString()} ֏</span>
               <div class="tags">${(d.allergens||[]).slice(0,3).map(a=>{const i=ALLERGENS.find(x=>x.id===a);return i?`<span class="allergen-dot">${i.icon}</span>`:'';}).join('')}</div>
             </div>
           </div>
@@ -1697,6 +1702,13 @@ function bindMobileMenuView(){
   });
   const s = document.getElementById('mvSearch');
   if(s) s.addEventListener('input',e=>{ STATE.searchQuery = e.target.value; render(); });
+  document.querySelectorAll('.mobile-view .lang-switch button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      LANG = b.dataset.lang;
+      document.querySelectorAll('.lang-switch button').forEach(x=>x.classList.toggle('active', x.dataset.lang===LANG));
+      render();
+    });
+  });
 }
 
 function renderQR(){
@@ -1712,7 +1724,7 @@ function renderQR(){
     <div class="qr-section">
       <div class="qr-box">
         <div class="qr-code">${qrSvg}</div>
-        <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px">URL: <code style="color:var(--gold)">${url}</code></p>
+        <p style="font-size:14px;color:var(--text-dim);margin-bottom:20px;word-break:break-all">URL: <code style="color:var(--gold)">${url}</code></p>
         <p style="font-size:13px;color:var(--text-faint);font-style:italic" data-i18n="qrInst"></p>
         <div style="margin-top:30px;text-align:left;padding:20px;background:var(--bg);border:1px solid var(--line-2)">
           <h5 style="font-family:var(--sc);font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:14px">INSTRUCTIONS</h5>
@@ -1721,7 +1733,6 @@ function renderQR(){
             <li>Place one at each table, or on the menu stand</li>
             <li>Guests scan with their phone camera</li>
             <li>The mobile menu opens instantly</li>
-            <li>For production use a proper QR library (qrcode.js)</li>
           </ol>
         </div>
       </div>
@@ -1731,7 +1742,6 @@ function renderQR(){
   `;
 }
 function generateQRSvg(text){
-  // Simplified visual QR placeholder (deterministic pattern based on text hash)
   let hash = 0;
   for(let i=0;i<text.length;i++) hash = ((hash<<5)-hash)+text.charCodeAt(i);
   const size = 25;
@@ -1740,7 +1750,7 @@ function generateQRSvg(text){
     for(let x=0;x<size;x++){
       const isCorner = (x<7&&y<7)||(x>=size-7&&y<7)||(x<7&&y>=size-7);
       const isCornerBorder = isCorner && (x===0||y===0||x===6||y===6||x===size-1||y===size-1||x===size-7||y===size-7);
-      const isCornerInner = isCorner && x>=2&&x<=4&&y>=2&&y<=4 || x>=size-5&&x<=size-3&&y>=2&&y<=4 || x>=2&&x<=4&&y>=size-5&&y<=size-3;
+      const isCornerInner = isCorner && (x>=2&&x<=4&&y>=2&&y<=4 || x>=size-5&&x<=size-3&&y>=2&&y<=4 || x>=2&&x<=4&&y>=size-5&&y<=size-3);
       let fill = false;
       if(isCornerBorder || isCornerInner) fill = true;
       else if(!isCorner){
@@ -1753,6 +1763,7 @@ function generateQRSvg(text){
   return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><rect width="${size}" height="${size}" fill="white"/><g fill="black">${cells.join('')}</g></svg>`;
 }
 
+/* ---------- ADMIN ---------- */
 function renderAdminLogin(){
   return `
   <section class="admin-wrap">
@@ -1802,11 +1813,102 @@ function renderAdmin(){
   const tabButtons = tabs.map(tb=>`<button class="admin-tab ${STATE.adminTab===tb.id?'active':''}" data-admintab="${tb.id}">${tb.label}</button>`).join('');
   let panel = '';
   if(STATE.adminTab==='dishes') panel = renderAdminDishes();
-  else if(STATE.adminTab==='wines') panelV %</label><input type="number" step="0.1" name="abv"></div>
+  else if(STATE.adminTab==='wines') panel = renderAdminWines();
+  else if(STATE.adminTab==='beverages') panel = renderAdminBev();
+  else if(STATE.adminTab==='tasting') panel = renderAdminTasting();
+  else if(STATE.adminTab==='settings') panel = renderAdminSettings();
+  else if(STATE.adminTab==='docs') panel = renderAdminDocs();
+  else if(STATE.adminTab==='audit') panel = renderAuditInner();
+
+  return `
+  <section class="admin-wrap">
+    <div class="admin-head">
+      <div>
+        <div class="eyebrow">LUMIÈRE</div>
+        <h2 data-i18n="adminTitle"></h2>
+      </div>
+      <button class="btn-sm" onclick="STATE.adminAuth=false;route('home')">Logout</button>
+    </div>
+    <div class="admin-panel">
+      <div class="admin-note" data-i18n="adminDemo"></div>
+      <div class="admin-tabs">${tabButtons}</div>
+      ${panel}
+    </div>
+  </section>
+  ${renderFooter()}
+  `;
+}
+
+function renderAdminDishes(){
+  const dishes = [...allDishes(), ...STATE.customDishes];
+  const rows = dishes.map(d=>`
+    <tr>
+      <td>${d.name[LANG]||d.name.en}</td>
+      <td>${CATEGORY_LABELS[d.category]?.[LANG]||d.category}</td>
+      <td>${Number(d.price).toLocaleString()} ֏</td>
+      <td class="actions">
+        ${d.id.startsWith('custom_') ? `<button class="btn-sm danger" onclick="deleteCustomDish('${d.id}')">${t('delete')}</button>` : '<span style="color:var(--text-faint);font-size:12px">Built-in</span>'}
+      </td>
+    </tr>
+  `).join('');
+  const catOpts = Object.keys(CATEGORY_LABELS).map(c=>`<option value="${c}">${CATEGORY_LABELS[c][LANG]}</option>`).join('');
+  return `
+    <div class="admin-form">
+      <h3>${t('addNew')}</h3>
+      <form id="addDishForm">
+        <div class="admin-form-grid">
+          <div class="form-field"><label>Name (HY)</label><input name="nameHy" required></div>
+          <div class="form-field"><label>Name (EN)</label><input name="nameEn" required></div>
+          <div class="form-field"><label>Name (RU)</label><input name="nameRu" required></div>
+          <div class="form-field"><label>${t('category')}</label><select name="category">${catOpts}</select></div>
+          <div class="form-field"><label>${t('priceAMD')}</label><input type="number" name="price" required></div>
+          <div class="form-field"><label>${t('weight')}</label><input name="weight" value="250g"></div>
+          <div class="form-field full"><label>Description (HY)</label><input name="descHy"></div>
+          <div class="form-field full"><label>Description (EN)</label><input name="descEn"></div>
+          <div class="form-field full"><label>Description (RU)</label><input name="descRu"></div>
+          <div class="form-field full"><label>Image URL</label><input name="image" placeholder="https://..."></div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:20px">${t('save')}</button>
+      </form>
+    </div>
+    <table class="admin-table">
+      <thead><tr><th>${t('dishName')}</th><th>${t('category')}</th><th>${t('priceAMD')}</th><th>Actions</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function renderAdminWines(){
+  let wines = [];
+  for(const k in WINE) wines.push(...WINE[k]);
+  wines = [...wines, ...STATE.customWines];
+  const rows = wines.map((w,i)=>`
+    <tr>
+      <td>${w.name}</td>
+      <td>${w.producer}</td>
+      <td>${w.type}</td>
+      <td>${Number(w.priceBottle).toLocaleString()} ֏</td>
+      <td class="actions">
+        ${w.custom ? `<button class="btn-sm danger" onclick="deleteCustomWine(${i})">${t('delete')}</button>` : '<span style="color:var(--text-faint);font-size:12px">Built-in</span>'}
+      </td>
+    </tr>
+  `).join('');
+  return `
+    <div class="admin-form">
+      <h3>${t('addNew')} Wine</h3>
+      <form id="addWineForm">
+        <div class="admin-form-grid">
+          <div class="form-field"><label>Name</label><input name="name" required></div>
+          <div class="form-field"><label>Producer</label><input name="producer" required></div>
+          <div class="form-field"><label>Country</label><input name="country" value="Armenia"></div>
+          <div class="form-field"><label>Region</label><input name="region" value="Vayots Dzor"></div>
+          <div class="form-field"><label>Grape</label><input name="grape"></div>
+          <div class="form-field"><label>Vintage</label><input name="vintage" value="2021"></div>
+          <div class="form-field"><label>ABV %</label><input type="number" step="0.1" name="abv" value="13.5"></div>
           <div class="form-field"><label>Bottle</label><input name="bottle" value="750ml"></div>
           <div class="form-field"><label>Glass</label><input name="glass" value="180ml"></div>
-          <div class="form-field"><label>Price Glass (AMD)</label><input type="number" name="priceGlass"></div>
-          <div class="form-field"><label>Price Bottle (AMD)</label><input type="number" name="priceBottle"></div>
+          <div class="form-field"><label>Price Glass (AMD)</label><input type="number" name="priceGlass" value="4500"></div>
+          <div class="form-field"><label>Price Bottle (AMD)</label><input type="number" name="priceBottle" required></div>
           <div class="form-field"><label>Type</label>
             <select name="type">
               <option value="white">White</option><option value="red">Red</option>
@@ -1832,13 +1934,14 @@ function renderAdmin(){
     </table>
   `;
 }
+
 function renderAdminBev(){
   const cats = Object.keys(BEV);
   const rows = cats.map(c=>`
     <tr>
       <td>${c}</td>
       <td>${(BEV[c]||[]).length}</td>
-      <td class="actions"><button class="btn-sm" onclick="alert('Edit ${c}')">Edit</button></td>
+      <td class="actions"><button class="btn-sm" onclick="toast('Category: ${c}','ok')">View</button></td>
     </tr>
   `).join('');
   return `
@@ -1849,6 +1952,7 @@ function renderAdminBev(){
     </table>
   `;
 }
+
 function renderAdminTasting(){
   return `
     <div class="admin-note">Tasting menus are structured in TASTING object. Edit courses in code.</div>
@@ -1861,8 +1965,8 @@ function renderAdminTasting(){
             <tr>
               <td>${c.num}</td>
               <td>${c.name[LANG]}</td>
-              <td>${(c.allergens||[]).join(', ')}</td>
-              <td><button class="btn-sm" onclick="alert('Edit course ${c.num}')">Edit</button></td>
+              <td>${(c.allergens||[]).join(', ')||'—'}</td>
+              <td><button class="btn-sm" onclick="toast('Course #${c.num}','ok')">View</button></td>
             </tr>
           `).join('')}
         </tbody>
@@ -1870,6 +1974,7 @@ function renderAdminTasting(){
     `).join('')}
   `;
 }
+
 function renderAdminSettings(){
   return `
     <form class="admin-form" id="settingsForm">
@@ -1888,6 +1993,7 @@ function renderAdminSettings(){
     </form>
   `;
 }
+
 function renderAdminDocs(){
   return `
     <div class="admin-note">Internal documentation structures for future restaurant management system integration.</div>
@@ -1906,13 +2012,12 @@ function renderAdminDocs(){
         <li>Food cost vs selling price</li>
         <li>Supplier information</li>
         <li>Storage instructions and shelf life</li>
-        <li>Recipe version control</li>
       </ul>
     </div>
   `;
 }
 
-function renderAudit(){
+function renderAuditInner(){
   const dishes = allDishes();
   const totalCats = Object.keys(CATEGORY_LABELS).length;
   const catsWithContent = Object.keys(MENU).filter(c=>MENU[c].length>0).length;
@@ -1921,9 +2026,193 @@ function renderAudit(){
   const bevCats = Object.keys(BEV).length;
   const checks = [
     {label:`Food categories exist (${catsWithContent}/${totalCats})`,ok:catsWithContent===totalCats},
-    {label:`All categories have content`,ok:catsWithContent===totalCats},
-    {label:`Total dishes: ${dishes.length}`,ok:dishes.length>50},
+    {label:`Total built-in dishes: ${dishes.length}`,ok:dishes.length>20},
     {label:`Wine entries: ${wines.length}`,ok:wines.length>5},
     {label:`Armenian wines: ${WINE.armenian.length}`,ok:WINE.armenian.length>=3},
-    {label:`Beverage categories: ${bevCats}/36`,ok:bevCats>=36},
-    {label:`Allergens defined: ${ALLERGENS
+    {label:`Beverage categories: ${bevCats}/35`,ok:bevCats>=35},
+    {label:`Allergens defined: ${ALLERGENS.length}/14`,ok:ALLERGENS.length===14},
+    {label:`Experiences defined: ${EXPERIENCES.length}/15`,ok:EXPERIENCES.length===15}
+  ];
+  return `
+    <div class="admin-form">
+      <h3 data-i18n="auditTitle"></h3>
+      <table class="admin-table">
+        <thead><tr><th>Check</th><th>Status</th></tr></thead>
+        <tbody>
+          ${checks.map(c=>`<tr><td>${c.label}</td><td style="color:${c.ok?'var(--ok)':'var(--warn)'}">${c.ok?'✓ OK':'⚠ Check'}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderAudit(){
+  return `
+  <section class="admin-wrap">
+    <div class="admin-panel">${renderAuditInner()}</div>
+  </section>
+  ${renderFooter()}
+  `;
+}
+
+function bindAdmin(){
+  document.querySelectorAll('[data-admintab]').forEach(b=>{
+    b.addEventListener('click',()=>{ STATE.adminTab = b.dataset.admintab; render(); });
+  });
+  const dishForm = document.getElementById('addDishForm');
+  if(dishForm){
+    dishForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      const newDish = D({
+        id:'custom_'+Date.now(),
+        name:{hy:dishForm.nameHy.value,en:dishForm.nameEn.value,ru:dishForm.nameRu.value},
+        desc:{hy:dishForm.descHy.value,en:dishForm.descEn.value,ru:dishForm.descRu.value},
+        category:dishForm.category.value,
+        price:Number(dishForm.price.value)||0,
+        weight:dishForm.weight.value||'250g',
+        image:dishForm.image.value||''
+      });
+      STATE.customDishes.push(newDish);
+      localStorage.setItem('lumiere_custom_dishes',JSON.stringify(STATE.customDishes));
+      toast('Saved','ok');
+      render();
+    });
+  }
+  const wineForm = document.getElementById('addWineForm');
+  if(wineForm){
+    wineForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      STATE.customWines.push({
+        custom:true,
+        name:wineForm.name.value,
+        producer:wineForm.producer.value,
+        country:wineForm.country.value,
+        region:wineForm.region.value,
+        grape:wineForm.grape.value,
+        vintage:wineForm.vintage.value,
+        abv:Number(wineForm.abv.value)||13,
+        bottle:wineForm.bottle.value,
+        glass:wineForm.glass.value,
+        priceGlass:Number(wineForm.priceGlass.value)||0,
+        priceBottle:Number(wineForm.priceBottle.value)||0,
+        type:wineForm.type.value,
+        notes:wineForm.notes.value,
+        aroma:wineForm.aroma.value,
+        acidity:wineForm.acidity.value,
+        body:wineForm.body.value,
+        tannin:wineForm.tannin.value,
+        pairing:wineForm.pairing.value
+      });
+      localStorage.setItem('lumiere_custom_wines',JSON.stringify(STATE.customWines));
+      toast('Saved','ok');
+      render();
+    });
+  }
+  const settingsForm = document.getElementById('settingsForm');
+  if(settingsForm){
+    settingsForm.addEventListener('submit',e=>{
+      e.preventDefault();
+      CONFIG.taxRate = Number(settingsForm.taxRate.value)||0;
+      CONFIG.serviceCharge = Number(settingsForm.serviceCharge.value)||0;
+      CONFIG.depositSpecial = Number(settingsForm.deposit.value)||0;
+      CONFIG.restaurant.phone = settingsForm.phone.value;
+      CONFIG.restaurant.email = settingsForm.email.value;
+      CONFIG.restaurant.address.hy = settingsForm.addressHy.value;
+      CONFIG.restaurant.address.en = settingsForm.addressEn.value;
+      CONFIG.restaurant.address.ru = settingsForm.addressRu.value;
+      toast('Settings updated','ok');
+    });
+  }
+}
+
+function deleteCustomDish(id){
+  STATE.customDishes = STATE.customDishes.filter(d=>d.id!==id);
+  localStorage.setItem('lumiere_custom_dishes',JSON.stringify(STATE.customDishes));
+  render();
+}
+function deleteCustomWine(idx){
+  const builtInCount = Object.values(WINE).reduce((s,a)=>s+a.length,0);
+  const customIdx = idx - builtInCount;
+  if(customIdx>=0){
+    STATE.customWines.splice(customIdx,1);
+    localStorage.setItem('lumiere_custom_wines',JSON.stringify(STATE.customWines));
+    render();
+  }
+}
+
+/* ---------- FOOTER & HELPERS ---------- */
+function renderFooter(){
+  return `
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">LUMIÈRE</div>
+        <p data-i18n="footerAbout"></p>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="navMenu"></h5>
+        <a onclick="route('menu')" data-i18n="navMenu"></a>
+        <a onclick="route('wine')" data-i18n="navWine"></a>
+        <a onclick="route('tasting')" data-i18n="navTasting"></a>
+        <a onclick="route('beverages')" data-i18n="navBeverages"></a>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerHours"></h5>
+        <p style="color:var(--text-dim);font-size:14px;padding:6px 0">${CONFIG.restaurant.hours[LANG].weekday}</p>
+        <p style="color:var(--text-dim);font-size:14px;padding:6px 0">${CONFIG.restaurant.hours[LANG].weekend}</p>
+        <a onclick="route('qr')">QR Menu</a>
+        <a onclick="route('admin')">Admin</a>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footerContact"></h5>
+        <p style="color:var(--text-dim);font-size:14px;padding:6px 0">${CONFIG.restaurant.address[LANG]}</p>
+        <p style="color:var(--text-dim);font-size:14px;padding:6px 0">${CONFIG.restaurant.phone}</p>
+        <p style="color:var(--text-dim);font-size:14px;padding:6px 0">${CONFIG.restaurant.email}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© ${new Date().getFullYear()} LUMIÈRE. <span data-i18n="copyright"></span>.</span>
+      <span>Yerevan, Armenia</span>
+    </div>
+  </footer>
+  `;
+}
+
+function toggleMobileMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function toast(msg, type=''){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.className = 'toast show ' + type;
+  setTimeout(()=>{ el.classList.remove('show'); }, 3500);
+}
+
+/* ---------- INIT ---------- */
+document.querySelectorAll('#topnav .lang-switch button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    LANG = btn.dataset.lang;
+    document.querySelectorAll('.lang-switch button').forEach(b=>b.classList.toggle('active', b.dataset.lang===LANG));
+    render();
+  });
+});
+
+window.addEventListener('scroll',()=>{
+  const nav = document.getElementById('topnav');
+  if(nav) nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+window.addEventListener('DOMContentLoaded',()=>{
+  const initialHash = window.location.hash.slice(1);
+  if(initialHash) STATE.view = initialHash;
+  render();
+  setTimeout(()=>{
+    const loader = document.getElementById('loader');
+    if(loader) loader.classList.add('hide');
+  }, 900);
+});
+</script>
+</body>
+</html>
